@@ -90,9 +90,14 @@ function applyCategoryDefaultMigrations(categories) {
 export function loadCategories() {
   const storedCategories = readStorage(STORAGE_KEYS.categories, DEFAULT_CATEGORIES)
 
-  if (!Array.isArray(storedCategories) || storedCategories.length === 0) {
+  if (!Array.isArray(storedCategories)) {
     writeStorage(STORAGE_KEYS.categoryDefaultsVersion, CATEGORY_DEFAULTS_VERSION)
     return DEFAULT_CATEGORIES
+  }
+
+  // Lista vazia salva: a pessoa removeu todas, então os padrões não voltam.
+  if (storedCategories.length === 0) {
+    return []
   }
 
   const categories = storedCategories.map((category, index) => {

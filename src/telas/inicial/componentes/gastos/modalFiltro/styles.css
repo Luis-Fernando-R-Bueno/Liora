@@ -1,0 +1,233 @@
+.modal-filtro {
+  width: min(600px, calc(100vw - 32px));
+  max-width: none;
+  height: min(660px, calc(100dvh - 32px));
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: var(--color-surface);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  color: var(--color-text);
+  animation: modal-filtro-entrar 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.modal-filtro::backdrop {
+  background: rgba(20, 20, 20, 0.45);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* Com o filtro aberto, a página por trás não rola. */
+html:has(.modal-filtro[open]) {
+  overflow: hidden;
+}
+
+.modal-filtro__cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+  padding: 20px 24px;
+}
+
+.modal-filtro__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-filtro__titulo {
+  color: var(--color-primary);
+  font-family: var(--font-brand);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.modal-filtro__seta {
+  display: grid;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.modal-filtro__seta:hover {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+/* As duas barras ocupam a altura que sobra, e só as listas de dentro rolam. */
+.modal-filtro__colunas {
+  display: grid;
+  flex: 1;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  min-height: 0;
+}
+
+.modal-filtro__coluna {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+}
+
+.modal-filtro__cabecalho {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 4px;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-strong);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.modal-filtro__cabecalho h3 {
+  flex: 1;
+  font: inherit;
+  text-align: center;
+}
+
+.modal-filtro__lista {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  padding: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--color-border) transparent;
+  scrollbar-width: thin;
+}
+
+.modal-filtro__item {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: var(--font-size-md);
+  line-height: 1.2;
+  text-align: left;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.modal-filtro__item > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.modal-filtro__item:hover {
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-soft);
+}
+
+.modal-filtro__item[aria-current] {
+  border-color: var(--color-primary);
+}
+
+.modal-filtro__item[aria-pressed='true'] {
+  border-color: var(--color-primary-hover);
+  background: var(--color-primary-hover);
+  color: #ffffff;
+  font-weight: var(--font-weight-medium);
+}
+
+.modal-filtro__item:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.modal-filtro__cor {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.modal-filtro__item[aria-pressed='true'] .modal-filtro__cor {
+  box-shadow: 0 0 0 2px #ffffff;
+}
+
+.modal-filtro .modal-filtro__limpar {
+  flex-shrink: 0;
+  align-self: center;
+  min-width: 180px;
+  min-height: 42px;
+}
+
+.modal-filtro .modal-filtro__limpar:disabled {
+  cursor: default;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+@media (max-width: 560px) {
+  .modal-filtro {
+    width: calc(100vw - 20px);
+  }
+
+  .modal-filtro__cartao {
+    gap: 12px;
+    padding: 14px 12px;
+  }
+
+  .modal-filtro__titulo {
+    font-size: 26px;
+  }
+
+  .modal-filtro__colunas {
+    gap: 8px;
+  }
+
+  .modal-filtro__lista {
+    padding: 6px;
+  }
+
+  .modal-filtro__item {
+    gap: 8px;
+    padding: 6px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-filtro {
+    animation: none;
+  }
+}
+
+@keyframes modal-filtro-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}

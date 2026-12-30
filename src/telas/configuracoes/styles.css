@@ -1,231 +1,66 @@
-﻿.configuracoes,
-.configuracoes-subpagina {
+.configuracoes {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--spacing-lg);
+  max-width: 900px;
+  margin: 0 auto;
 }
 
-.configuracoes__section > .section-heading span {
-  color: var(--color-accent-muted);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-}
-
-.configuracoes__subnav {
-  display: flex;
-  align-items: center;
-  min-height: 36px;
-}
-
-.configuracoes__section {
-  display: grid;
-  gap: var(--spacing-lg);
-  min-width: 0;
+.salario-config {
   padding: 18px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  background: var(--panel-background);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
-.configuracoes__section > .section-heading h1 {
-  font-size: clamp(34px, 6vw, 50px);
-  line-height: 1;
-}
-
-.configuracoes__cards {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spacing-md);
-}
-
-.configuracoes__card {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-md);
-  width: 100%;
-  min-height: 78px;
-  padding: 14px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--color-card-bg-strong);
-  color: inherit;
-  cursor: pointer;
-  text-align: left;
-  transition:
-    border-color 180ms ease,
-    background-color 180ms ease;
-}
-
-.configuracoes__card:hover {
-  border-color: var(--color-border);
-  background: var(--color-card-bg-muted);
-}
-
-.configuracoes__icon {
+.salario-config label {
   display: grid;
-  width: 44px;
-  height: 44px;
-  flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid var(--color-border-muted);
-  border-radius: var(--radius-md);
-  background: var(--color-card-bg-muted);
-  color: var(--color-accent);
-}
-
-.configuracoes__info {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: var(--spacing-2xs);
-  min-width: 0;
-}
-
-.configuracoes__info strong {
-  color: var(--text-strong);
-  font-size: var(--font-size-md);
-  font-weight: var(--font-weight-bold);
-}
-
-.configuracoes__info small,
-.configuracoes__info span {
-  color: var(--text-muted);
-  font-size: var(--font-size-sm);
-  line-height: 1.35;
-}
-
-.configuracoes__voltar {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  gap: var(--spacing-sm);
-  min-height: 36px;
-  border: 0;
-  background: transparent;
-  color: var(--text-muted);
-  cursor: pointer;
-  font-family: var(--display);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-  padding: 0;
-  text-transform: uppercase;
-  transition:
-    color 180ms ease,
-    transform 180ms ease;
-}
-
-.configuracoes__voltar:hover {
-  color: var(--text-strong);
-}
-
-.salario-config__panel {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
   gap: var(--spacing-lg);
-  padding: 18px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--panel-background);
 }
 
-.salario-config__icon {
-  display: grid;
-  align-self: center;
-  width: 76px;
-  height: 76px;
-  place-items: center;
-  border: 1px solid var(--color-border-muted);
-  border-radius: var(--radius-lg);
-  background: var(--color-card-bg-muted);
-  color: var(--color-accent);
-}
-
-.salario-config__card {
-  display: grid;
-  gap: var(--spacing-md);
-  min-width: 0;
-  padding: 14px;
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-lg);
-  background: var(--color-card-bg-strong);
-}
-
-.salario-config__heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-md);
-}
-
-.salario-config__title {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: var(--spacing-md);
-}
-
-.salario-config__title svg {
-  flex: 0 0 auto;
-  color: var(--color-accent);
-}
-
-.salario-config__title div,
-.salario-config__card label {
-  display: grid;
-  gap: var(--spacing-3xs);
-}
-
-.salario-config__title span,
-.salario-config__card label span {
-  color: var(--text-muted);
-  font-family: var(--display);
-  font-size: var(--font-size-xs);
+.salario-config label span {
+  color: var(--color-text);
+  font-size: var(--font-size-lg);
   font-weight: var(--font-weight-bold);
-  text-transform: uppercase;
+  line-height: 1.2;
 }
 
-.salario-config__title strong {
-  color: var(--text-strong);
-  font-size: var(--font-size-3xl);
-  font-weight: var(--font-weight-bold);
-}
-
-.salario-config__edit {
-  flex: 0 0 auto;
-}
-
-.salario-config__card input {
+.salario-config input {
   width: 100%;
-  min-height: 42px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  background: var(--color-input-bg);
-  color: var(--text);
-  font: inherit;
-  font-size: var(--font-size-md);
-  outline: 0;
+  min-height: 48px;
   padding: 0 var(--spacing-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  outline: 0;
+  background: var(--color-background);
+  color: var(--color-text-strong);
+  cursor: text;
+  font-size: 20px;
+  font-weight: var(--font-weight-bold);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-.salario-config__card input:focus {
-  border-color: var(--color-accent-border);
-  background: var(--color-input-bg-focus);
-  box-shadow: 0 0 0 2px var(--color-focus-ring);
+.salario-config input:hover {
+  border-color: var(--color-primary-border);
+}
+
+.salario-config input:focus {
+  border-color: var(--color-primary-focus);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
 }
 
 .salario-config__feedback {
-  color: var(--text-muted);
+  display: block;
+  margin-top: var(--spacing-md);
+  color: var(--color-text-muted);
   font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-bold);
 }
 
 @media (max-width: 720px) {
-  .salario-config__panel {
-    grid-template-columns: 1fr;
-    padding: var(--spacing-lg);
-  }
-
-  .salario-config__icon {
-    width: 64px;
-    height: 64px;
+  .configuracoes {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

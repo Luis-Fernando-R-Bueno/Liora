@@ -1,14 +1,8 @@
-﻿const CACHE_NAME = 'liora-pwa-v13'
+const CACHE_NAME = 'controle-gastos-pwa-v27'
 const APP_SHELL_URLS = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
-  '/favicon.svg',
-  '/logo.svg',
-  '/liora-logo.svg',
-  '/icon-192.png',
-  '/icon-512.png',
-  '/maskable-icon-512.png',
 ]
 const CACHEABLE_DESTINATIONS = new Set([
   'font',
@@ -37,6 +31,17 @@ async function precacheApp() {
   )
 
   await cache.addAll([...new Set(assetUrls)])
+
+  // As fontes só aparecem dentro do CSS.
+  const fontUrls = []
+
+  for (const url of assetUrls.filter((assetUrl) => assetUrl.endsWith('.css'))) {
+    const stylesheet = await cache.match(url)
+    const css = await stylesheet.text()
+    fontUrls.push(...(css.match(/\/assets\/[^"')]+\.woff2/g) ?? []))
+  }
+
+  await cache.addAll([...new Set(fontUrls)])
 }
 
 self.addEventListener('activate', (event) => {

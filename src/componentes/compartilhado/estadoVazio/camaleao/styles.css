@@ -1,0 +1,99 @@
+.camaleao__alvo {
+  pointer-events: all;
+}
+
+.camaleao__tinta {
+  opacity: 0;
+}
+
+.camaleao__pincel {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.camaleao__joia {
+  transform-origin: 48px 84px;
+}
+
+/* 3s pintando, 2,2s pintado e 2s desbotando. */
+.camaleao--pintando .camaleao__pincel {
+  animation: camaleao-pincelar 3s linear forwards;
+}
+
+.camaleao--pintando .camaleao__tinta {
+  animation: camaleao-desbotar 7.2s linear;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .camaleao--pintando .camaleao__joia {
+    animation: camaleao-joia 0.9s ease-in-out 3s 2;
+  }
+
+  .camaleao--pintando .camaleao__olhar {
+    animation: camaleao-olhar 3.6s ease-in-out infinite;
+  }
+}
+
+@keyframes camaleao-pincelar {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes camaleao-desbotar {
+  0%,
+  72% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes camaleao-joia {
+  40% {
+    transform: rotate(-7deg) scale(1.14);
+  }
+}
+
+@keyframes camaleao-olhar {
+  0%,
+  45%,
+  100% {
+    transform: none;
+  }
+
+  55%,
+  75% {
+    transform: translateX(-3px);
+  }
+
+  85% {
+    transform: translateX(2px);
+  }
+}
+
+/* Sem pinceladas: a cor só aparece e some devagar. */
+@media (prefers-reduced-motion: reduce) {
+  .camaleao--pintando .camaleao__pincel {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .camaleao--pintando .camaleao__tinta {
+    animation-name: camaleao-surgir;
+  }
+}
+
+@keyframes camaleao-surgir {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  42%,
+  72% {
+    opacity: 1;
+  }
+}

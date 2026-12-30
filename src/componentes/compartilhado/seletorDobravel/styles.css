@@ -1,0 +1,147 @@
+.seletor {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--spacing-sm);
+  min-width: 0;
+  text-align: left;
+}
+
+.seletor__rotulo {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.seletor__botao {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 8px 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  outline: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: var(--font-size-md);
+  text-align: left;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.seletor__botao:hover {
+  border-color: var(--color-primary-border);
+}
+
+.seletor__botao:focus-visible,
+.seletor--aberto .seletor__botao {
+  border-color: var(--color-primary-focus);
+  outline: 0;
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.seletor__cor {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.seletor__valor {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.seletor__seta {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  transition: transform 0.25s ease;
+}
+
+.seletor--aberto .seletor__seta {
+  color: var(--color-primary);
+  transform: rotate(180deg);
+}
+
+/* A dobra anima de altura zero até a altura da lista, por cima do que vem abaixo. */
+.seletor__dobra {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-rows: 0fr;
+  width: 100%;
+  min-width: 210px;
+  border-radius: var(--radius-md);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.25s ease,
+    opacity 0.2s ease,
+    visibility 0.25s;
+}
+
+.seletor--aberto .seletor__dobra {
+  grid-template-rows: 1fr;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+  opacity: 1;
+  visibility: visible;
+}
+
+.seletor__dobra-interna {
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+
+.seletor__lista {
+  position: relative;
+  max-height: 290px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  list-style: none;
+  scrollbar-color: var(--color-border) transparent;
+  scrollbar-width: thin;
+}
+
+.seletor__opcao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: var(--font-size-md);
+}
+
+.seletor__opcao--ativa {
+  background: var(--color-primary-soft);
+  color: var(--color-text-strong);
+}
+
+.seletor__opcao--escolhida {
+  color: var(--color-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seletor__dobra,
+  .seletor__seta {
+    transition: none;
+  }
+}

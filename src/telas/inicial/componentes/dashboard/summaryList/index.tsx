@@ -2,8 +2,8 @@ import { formatMonthLabel } from '../../../../../utils/dateUtils'
 import { formatCurrency } from '../../../../../utils/formatCurrency'
 import './styles.css'
 
-function SummaryList({ emptyText, items, title, type }) {
-  const defaultSummaryColor = 'var(--secondary)'
+function SummaryList({ items, title, type }) {
+  const defaultSummaryColor = 'var(--color-primary)'
 
   return (
     <section className="summary-list">
@@ -38,9 +38,7 @@ function SummaryList({ emptyText, items, title, type }) {
             </li>
           ))}
         </ul>
-      ) : (
-        <p className="summary-list__empty">{emptyText}</p>
-      )}
+      ) : null}
     </section>
   )
 }

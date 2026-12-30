@@ -1,5 +1,4 @@
-﻿import { History, LayoutDashboard, ReceiptText, Settings } from 'lucide-react'
-import { NavLink, useLocation } from 'react-router-dom'
+﻿import { NavLink, useLocation } from 'react-router-dom'
 import './styles.css'
 
 const NAV_ITEMS = [
@@ -8,25 +7,21 @@ const NAV_ITEMS = [
     label: 'Painel',
     path: '/painel',
     end: true,
-    Icon: LayoutDashboard,
   },
   {
     id: 'gastos',
     label: 'Gastos',
     path: '/gastos',
-    Icon: ReceiptText,
   },
   {
     id: 'historico',
     label: 'Histórico',
     path: '/historico',
-    Icon: History,
   },
   {
     id: 'configuracoes',
     label: 'Configurações',
     path: '/configuracoes',
-    Icon: Settings,
   },
 ]
 
@@ -44,21 +39,18 @@ function getCurrentMenuIndex(pathname) {
   return -1
 }
 
-function AppHeader() {
+function Menu() {
   const location = useLocation()
   const currentMenuIndex = getCurrentMenuIndex(location.pathname)
 
   return (
-    <header className="app-header">
-      <div className="app-header__brand" aria-label="Liora">
-        <img src="/liora-logo.svg" alt="Liora" />
-      </div>
-      <nav className="app-header__nav" aria-label="Navegação principal">
-        {NAV_ITEMS.map(({ id, label, path, end, Icon }, index) => (
+    <header className="menu">
+      <nav className="menu__nav" aria-label="Navegação principal">
+        {NAV_ITEMS.map(({ id, label, path, end }, index) => (
           <NavLink
             key={id}
             className={({ isActive }) =>
-              isActive ? 'app-header__tab is-active' : 'app-header__tab'
+              isActive ? 'menu__item menu__item--active' : 'menu__item'
             }
             to={path}
             state={{
@@ -71,8 +63,7 @@ function AppHeader() {
             aria-label={label}
             title={label}
           >
-            <Icon size={18} aria-hidden="true" />
-            <span className="app-header__tab-label">{label}</span>
+            {label}
           </NavLink>
         ))}
       </nav>
@@ -80,4 +71,4 @@ function AppHeader() {
   )
 }
 
-export default AppHeader
+export default Menu

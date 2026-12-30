@@ -1,0 +1,309 @@
+/* Baseado no calendário da agenda do Divulga. */
+.modal-calendario {
+  width: min(920px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: var(--color-surface);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  color: var(--color-text);
+  animation: modal-calendario-entrar 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.modal-calendario::backdrop {
+  background: rgba(20, 20, 20, 0.45);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* Com o calendário aberto, a página por trás não rola. */
+html:has(.modal-calendario[open]) {
+  overflow: hidden;
+}
+
+.modal-calendario__cartao {
+  padding: 24px 28px;
+}
+
+.modal-calendario__topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.modal-calendario__titulo {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-primary);
+  font-family: var(--font-brand);
+  font-size: clamp(22px, 4vw, 38px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.modal-calendario__seta {
+  display: grid;
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.modal-calendario__seta:hover {
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.modal-calendario__fechar {
+  border-color: transparent;
+}
+
+.modal-calendario__grade {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.modal-calendario__grade--meses {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* A altura desconta da janela o que fica fora da grade, para 6 semanas caberem sem rolar. */
+.modal-calendario__bloco {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: clamp(52px, calc((100dvh - 290px) / 6), 88px);
+  padding: 10px 12px;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.modal-calendario__bloco:hover {
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-soft);
+  transform: translateY(-2px);
+}
+
+.modal-calendario__bloco--com-gastos {
+  background: #404040;
+  color: var(--color-text-strong);
+}
+
+.modal-calendario__bloco--atual {
+  border-color: var(--color-primary);
+}
+
+.modal-calendario__bloco--escolhido,
+.modal-calendario__bloco--escolhido:hover {
+  border-color: var(--color-primary-hover);
+  background: var(--color-primary-hover);
+  color: #ffffff;
+}
+
+.modal-calendario__linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.modal-calendario__texto {
+  font-size: 20px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+}
+
+.modal-calendario__bloco--com-gastos .modal-calendario__texto,
+.modal-calendario__bloco--escolhido .modal-calendario__texto {
+  font-weight: var(--font-weight-bold);
+}
+
+.modal-calendario__pontos {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.modal-calendario__ponto {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.modal-calendario__mais {
+  font-size: 11px;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+
+.modal-calendario__total {
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.modal-calendario__rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.modal-calendario__rodape strong {
+  color: var(--color-text-strong);
+}
+
+/* Dias baixos ou estreitos demais para o total: ficam só as bolinhas. */
+@media (max-height: 640px), (max-width: 760px) {
+  .modal-calendario__bloco {
+    justify-content: flex-start;
+  }
+
+  .modal-calendario__total {
+    display: none;
+  }
+}
+
+/* No celular, cada dia é um quadrado com o número no centro e as bolinhas embaixo. */
+@media (max-width: 560px) {
+  .modal-calendario {
+    width: calc(100vw - 20px);
+  }
+
+  .modal-calendario__cartao {
+    padding: 16px 12px;
+  }
+
+  .modal-calendario__topo {
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .modal-calendario__seta {
+    width: 40px;
+    height: 40px;
+  }
+
+  .modal-calendario__grade {
+    gap: 4px;
+  }
+
+  .modal-calendario__bloco {
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    aspect-ratio: 1;
+    padding: 0;
+    border-radius: 12px;
+  }
+
+  .modal-calendario__linha {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .modal-calendario__texto {
+    font-size: 16px;
+  }
+
+  .modal-calendario__pontos {
+    gap: 2px;
+    height: 7px;
+  }
+
+  .modal-calendario__ponto {
+    width: 6px;
+    height: 6px;
+  }
+
+  .modal-calendario__mais {
+    font-size: 9px;
+  }
+}
+
+/* Os meses são só 12: sobra espaço para blocos altos e para o total em qualquer tela. */
+.modal-calendario__grade--meses .modal-calendario__bloco {
+  align-items: stretch;
+  justify-content: space-between;
+  height: clamp(72px, calc((100dvh - 260px) / 3), 124px);
+  aspect-ratio: auto;
+  padding: 12px 14px;
+}
+
+.modal-calendario__grade--meses .modal-calendario__linha {
+  flex-direction: row;
+}
+
+.modal-calendario__grade--meses .modal-calendario__total {
+  display: block;
+  font-size: 13px;
+}
+
+@media (max-width: 560px) {
+  .modal-calendario__grade--meses {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .modal-calendario__grade--meses .modal-calendario__bloco {
+    height: 74px;
+    padding: 10px 8px;
+  }
+
+  .modal-calendario__grade--meses .modal-calendario__total {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-calendario {
+    animation: none;
+  }
+
+  .modal-calendario__bloco:hover {
+    transform: none;
+  }
+}
+
+@keyframes modal-calendario-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+}

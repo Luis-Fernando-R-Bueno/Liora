@@ -1,23 +1,7 @@
-﻿<p align="center">
-  <img src="./public/liora-logo.svg" width="260" alt="Logo da Liora">
-</p>
+﻿# Controle de Gastos
 
-<p align="center">
-  <strong>Clareza para suas finanças.</strong>
-</p>
-
-<p align="center">
-  <a href="https://liora-rho.vercel.app">
-    <img src="https://img.shields.io/badge/ACESSAR%20LIORA-C97B18?style=for-the-badge" alt="Acessar Liora">
-  </a>
-</p>
-
-A Liora é um site pessoal de controle de gastos, criado para substituir uma
+Um site pessoal de controle de gastos, criado para substituir uma
 planilha e responder a uma pergunta: para onde meu dinheiro está indo neste mês?
-
-<p align="center">
-  <img src="./public/liora-conceito.png" width="95%" alt="Conceito visual da marca Liora">
-</p>
 
 ## Funcionalidades
 
@@ -25,13 +9,12 @@ planilha e responder a uma pergunta: para onde meu dinheiro está indo neste mê
 - Cadastro, edição, pesquisa e filtro de gastos
 - Categorias personalizáveis
 - Histórico dos meses anteriores
-- Exportação e importação dos registros
-- Instalável no celular e utilizável offline após o primeiro acesso
+- Utilizável offline após o primeiro acesso
 
 ## Seus dados
 
 Tudo fica salvo apenas no navegador do seu dispositivo. Limpar os dados do
-navegador apaga os registros, então exporte uma cópia de vez em quando.
+navegador apaga os registros.
 
 ## Como executar
 

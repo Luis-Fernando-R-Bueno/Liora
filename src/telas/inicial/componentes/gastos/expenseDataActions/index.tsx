@@ -1,4 +1,3 @@
-import { Download, Upload } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { downloadRecordsFile } from '../../../utils/recordsFile'
 import './styles.css'
@@ -61,11 +60,9 @@ function ExpenseDataActions({ onExportRecords, onImportRecords }) {
     <section className="expense-data-actions" aria-label="Backup de registros">
       <div className="expense-data-actions__buttons">
         <button className="button button--ghost" type="button" onClick={handleExport}>
-          <Download size={17} aria-hidden="true" />
           Exportar registros
         </button>
         <button className="button button--ghost" type="button" onClick={handleImportClick}>
-          <Upload size={17} aria-hidden="true" />
           Importar registros
         </button>
         <input

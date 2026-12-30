@@ -1,4 +1,4 @@
-import { ReceiptText } from 'lucide-react'
+import EstadoVazio from '../../../../../componentes/compartilhado/estadoVazio'
 import { formatDate } from '../../../../../utils/dateUtils'
 import { formatCurrency } from '../../../../../utils/formatCurrency'
 import './styles.css'
@@ -7,10 +7,7 @@ function RecentExpenses({ expenses }) {
   return (
     <section className="recent-expenses">
       <div className="section-heading">
-        <div>
-          <span>Últimos registros</span>
-          <h2>Gastos recentes</h2>
-        </div>
+        <h2>Gastos recentes</h2>
       </div>
 
       {expenses.length > 0 ? (
@@ -23,26 +20,15 @@ function RecentExpenses({ expenses }) {
                 aria-hidden="true"
               />
               <div className="recent-expenses__main">
-                <strong>{expense.description || expense.category.nome}</strong>
-                <span className="recent-expenses__meta">
-                  {formatDate(expense.date)}
-                  <span
-                    className="category-badge recent-expenses__badge"
-                    style={{ '--category-color': expense.category.cor }}
-                  >
-                    {expense.category.nome}
-                  </span>
-                </span>
+                <strong>{expense.category.nome}</strong>
+                <span>{formatDate(expense.date)}</span>
               </div>
               <b>{formatCurrency(expense.value)}</b>
             </li>
           ))}
         </ul>
       ) : (
-        <div className="empty-state">
-          <ReceiptText size={28} aria-hidden="true" />
-          <p>Nenhum gasto cadastrado.</p>
-        </div>
+        <EstadoVazio tipo="gastosRecentes" />
       )}
     </section>
   )

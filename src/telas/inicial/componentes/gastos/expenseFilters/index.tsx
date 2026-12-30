@@ -1,42 +1,91 @@
-import { RotateCcw } from 'lucide-react'
-import { useMemo } from 'react'
-import { MonthField } from '../../../../../componentes/compartilhado/calendarField'
+import { useMemo, useState } from 'react'
+import Icone from '../../../../../componentes/compartilhado/icone'
+import ModalFiltro from '../modalFiltro'
 import SearchBar from '../searchBar'
 import { sortCategoriesByName } from '../../../../../utils/categoryUtils'
+import { formatMonthLabel } from '../../../../../utils/dateUtils'
 import './styles.css'
 
-function ExpenseFilters({ categories, filters, onChange, onClear }) {
+// Barra de pesquisa no modelo do winged-lion: novo gasto, busca e filtro.
+function ExpenseFilters({ categories, filters, onAdd, onChange, onClear }) {
+  const [isOpen, setIsOpen] = useState(false)
   const sortedCategories = useMemo(() => sortCategoriesByName(categories), [categories])
+  const activeFilters = [
+    filters.categoryId !== 'todos' && {
+      field: 'categoryId',
+      emptyValue: 'todos',
+      label: 'Categoria',
+      value: categories.find((category) => category.id === filters.categoryId)?.nome ?? '-',
+    },
+    filters.monthKey && {
+      field: 'monthKey',
+      emptyValue: '',
+      label: 'Mês',
+      value: formatMonthLabel(filters.monthKey),
+    },
+  ].filter(Boolean)
 
   return (
-    <section className="expense-filters" aria-label="Filtros de gastos">
-      <SearchBar value={filters.search} onChange={(value) => onChange('search', value)} />
-
-      <label>
-        <span>Categoria</span>
-        <select
-          value={filters.categoryId}
-          onChange={(event) => onChange('categoryId', event.target.value)}
+    <section className="expense-filters" aria-label="Pesquisa de gastos">
+      <div className="expense-filters__bar" role="search">
+        <button
+          className="expense-filters__action expense-filters__add"
+          type="button"
+          title="Novo gasto"
+          aria-label="Novo gasto"
+          aria-haspopup="dialog"
+          onClick={onAdd}
         >
-          <option value="todos">Todas</option>
-          {sortedCategories.map((category) => (
-            <option key={category.id} value={category.id}>
-              {category.nome}
-            </option>
+          <Icone nome="adicionar" tamanho={20} />
+        </button>
+
+        <SearchBar value={filters.search} onChange={(value) => onChange('search', value)} />
+
+        <button
+          className="expense-filters__action expense-filters__button"
+          type="button"
+          title="Filtro"
+          aria-label={activeFilters.length ? `Filtro, ${activeFilters.length} em uso` : 'Filtro'}
+          aria-haspopup="dialog"
+          onClick={() => setIsOpen(true)}
+        >
+          <Icone nome="filtrar" tamanho={20} />
+          {activeFilters.length ? (
+            <span className="expense-filters__count">{activeFilters.length}</span>
+          ) : null}
+        </button>
+      </div>
+
+      {activeFilters.length ? (
+        <ul className="expense-filters__active" aria-label="Filtros em uso">
+          {activeFilters.map(({ field, emptyValue, label, value }) => (
+            <li className="expense-filters__tag" key={field}>
+              <span>
+                {label}: <strong>{value}</strong>
+              </span>
+              <button
+                type="button"
+                aria-label={`Remover filtro ${label}`}
+                onClick={() => onChange(field, emptyValue)}
+              >
+                <Icone nome="fechar" tamanho={14} />
+              </button>
+            </li>
           ))}
-        </select>
-      </label>
+        </ul>
+      ) : null}
 
-      <MonthField
-        label="Mês"
-        value={filters.monthKey}
-        onChange={(value) => onChange('monthKey', value)}
-      />
-
-      <button className="button button--ghost" type="button" onClick={onClear}>
-        <RotateCcw size={17} aria-hidden="true" />
-        Limpar
-      </button>
+      {isOpen ? (
+        <ModalFiltro
+          categorias={sortedCategories}
+          categoria={filters.categoryId}
+          mes={filters.monthKey}
+          aoMudarCategoria={(value) => onChange('categoryId', value)}
+          aoMudarMes={(value) => onChange('monthKey', value)}
+          aoLimpar={onClear}
+          aoFechar={() => setIsOpen(false)}
+        />
+      ) : null}
     </section>
   )
 }

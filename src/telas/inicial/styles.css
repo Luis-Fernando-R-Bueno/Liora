@@ -1,15 +1,14 @@
 ﻿.pagina-inicial {
   min-height: 100svh;
-  background: transparent;
 }
 
 .pagina-inicial__main {
   display: grid;
-  gap: 14px;
-  width: min(100%, 1280px);
+  gap: 20px;
+  width: min(100%, 1100px);
   margin: 0 auto;
   overflow-x: clip;
-  padding: 28px 24px 26px;
+  padding: 48px 24px 80px;
 }
 
 .pagina-inicial__route-transition {
@@ -18,25 +17,26 @@
 
 .pagina-inicial__storage-error {
   padding: 12px 16px;
-  border: 1px solid var(--danger);
+  border: 1px solid var(--color-danger);
   border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--danger) 12%, transparent);
-  color: var(--danger);
+  background: color-mix(in srgb, var(--color-danger) 12%, transparent);
+  color: var(--color-danger);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
 }
 
 .pagina-inicial__route-transition--forward {
-  animation: pagina-inicial-slide-from-right 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pagina-inicial-slide-from-right 280ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .pagina-inicial__route-transition--backward {
-  animation: pagina-inicial-slide-from-left 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pagina-inicial-slide-from-left 280ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .pagina-inicial__view {
   display: grid;
-  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
 }
 
 .pagina-inicial__dashboard-toolbar {
@@ -51,59 +51,26 @@
   width: 190px;
 }
 
-.icon-button.pagina-inicial__month-nav {
-  width: 50px;
+.action-button.pagina-inicial__month-nav {
   height: 50px;
-  border-color: var(--border);
-  background: var(--panel-background);
-  color: var(--text-strong);
   flex-shrink: 0;
 }
 
-.pagina-inicial__dashboard-toolbar .calendar-field__label {
-  color: var(--accent);
-  font-size: var(--font-size-md);
-  text-align: center;
-  text-transform: uppercase;
-}
-
 .pagina-inicial__dashboard-toolbar .calendar-field__trigger {
+  min-width: 0;
   min-height: 50px;
-  border-color: var(--border);
-  background: var(--panel-background);
-  color: var(--text-strong);
-  font-family: var(--display);
-  font-size: var(--font-size-sm);
+  justify-content: center;
+  background: var(--color-surface);
   font-weight: var(--font-weight-bold);
-  text-transform: uppercase;
-}
-
-.pagina-inicial__dashboard-toolbar .calendar-field__trigger svg {
-  width: 20px;
-  height: 20px;
 }
 
 .pagina-inicial__summary-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.pagina-inicial__expense-layout {
-  display: grid;
-  grid-template-columns: minmax(300px, 420px) minmax(0, 1fr);
-  gap: 14px;
-  align-items: stretch;
-}
-
-.pagina-inicial__expense-list {
-  display: grid;
-  gap: 14px;
-  min-width: 0;
+  gap: 20px;
 }
 
 @media (max-width: 1020px) {
-  .pagina-inicial__expense-layout,
   .pagina-inicial__summary-grid {
     grid-template-columns: 1fr;
   }
@@ -111,7 +78,7 @@
 
 @media (max-width: 720px) {
   .pagina-inicial__main {
-    padding: 18px 14px 16px;
+    padding: 32px 16px 56px;
   }
 
   .pagina-inicial__dashboard-toolbar {

@@ -40,7 +40,6 @@ type ExpenseInput = {
   date: string
   categoryId: string
   value: string | number
-  description?: string
 }
 
 type ExpenseFilters = {
@@ -413,7 +412,7 @@ export function useControleGastos(dashboardMonthKey = getCurrentMonthKey()) {
       date: expenseData.date,
       categoryId: expenseData.categoryId,
       value,
-      description: String(expenseData.description ?? '').trim(),
+      description: '',
       createdAt: now,
       updatedAt: now,
     }
@@ -437,7 +436,6 @@ export function useControleGastos(dashboardMonthKey = getCurrentMonthKey()) {
               date: expenseData.date,
               categoryId: expenseData.categoryId,
               value,
-              description: String(expenseData.description ?? '').trim(),
               updatedAt: new Date().toISOString(),
             }
           : expense,
@@ -651,7 +649,6 @@ export function useControleGastos(dashboardMonthKey = getCurrentMonthKey()) {
         const matchesMonth = !monthKey || getMonthKey(expense.date) === monthKey
         const searchableText = normalizeText(
           [
-            expense.description,
             expense.category.nome,
             expense.value,
             formatCurrency(expense.value),

@@ -34,6 +34,39 @@ export function parseLocalizedCurrencyInput(value) {
   return Number(normalizedValue)
 }
 
+// Valor pronto para um campo de texto (ex.: "3.500,00"); zero fica vazio.
+export function formatCurrencyInput(value) {
+  const numericValue = Number(value) || 0
+
+  if (numericValue <= 0) {
+    return ''
+  }
+
+  return numericValue.toLocaleString('pt-BR', {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })
+}
+
+// Põe os pontos de milhar enquanto a pessoa digita. Um ponto digitado no fim vale
+// como vírgula, senão "86.5" viraria 865.
+export function formatCurrencyTyping(value) {
+  const rawValue = String(value).replace(/\.$/, ',').replace(/[^\d,]/g, '')
+  const [integerPart = '', decimalPart] = rawValue.split(',', 2)
+  const integerDigits = integerPart.replace(/\D/g, '').replace(/^0+(?=\d)/, '')
+  const formattedInteger = integerDigits
+    ? integerDigits.replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+    : decimalPart !== undefined
+      ? '0'
+      : ''
+
+  if (decimalPart === undefined) {
+    return formattedInteger
+  }
+
+  return `${formattedInteger},${decimalPart.replace(/\D/g, '').slice(0, 2)}`
+}
+
 export function toCents(value) {
   const numericValue = Number(value)
   return Number.isFinite(numericValue) ? Math.round(numericValue * 100) : 0

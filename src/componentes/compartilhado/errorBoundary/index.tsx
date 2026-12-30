@@ -36,7 +36,7 @@ class ErrorBoundary extends Component<Props, State> {
             <h1>Ocorreu um erro inesperado</h1>
             <p>
               Seus dados continuam salvos neste navegador. Recarregue a página para
-              continuar usando o Liora.
+              continuar usando o aplicativo.
             </p>
             <button className="button button--primary" type="button" onClick={this.handleReload}>
               Recarregar

@@ -1,14 +1,11 @@
 .expense-list {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  background: var(--panel-background);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
   text-align: left;
-}
-
-.expense-list--empty {
-  padding: var(--spacing-lg);
 }
 
 .expense-list__table-wrap {
@@ -17,25 +14,24 @@
 
 .expense-list__table {
   width: 100%;
-  min-width: 680px;
+  min-width: 540px;
   border-collapse: collapse;
 }
 
 .expense-list__table th,
 .expense-list__table td {
   padding: 12px 14px;
-  border-top: 1px solid var(--border-soft);
+  border-top: 1px solid var(--color-border);
   vertical-align: middle;
 }
 
 .expense-list__table th {
-  background: var(--color-card-bg-muted);
-  color: var(--text-strong);
-  font-family: var(--display);
+  background: var(--color-surface-light);
+  color: var(--color-text-strong);
+  font-family: var(--font-default);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
   text-align: left;
-  text-transform: uppercase;
 }
 
 .expense-list__table tbody tr {
@@ -45,8 +41,8 @@
 }
 
 .expense-list__table tbody tr:hover {
-  background: var(--color-card-bg-muted);
-  box-shadow: inset 4px 0 0 var(--accent);
+  background: var(--color-surface-light);
+  box-shadow: inset 4px 0 0 var(--color-primary);
 }
 
 .expense-list__sort-button {
@@ -55,7 +51,7 @@
   gap: var(--spacing-sm);
   min-height: 30px;
   border: 0;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-md);
   background: transparent;
   color: inherit;
   cursor: pointer;
@@ -64,27 +60,22 @@
   font-weight: inherit;
   letter-spacing: 0;
   padding: 0 8px 0 0;
-  text-transform: inherit;
   transition: color 180ms ease;
 }
 
 .expense-list__sort-button:hover,
 .expense-list__sort-button:focus-visible,
 .expense-list__sort-button.is-active {
-  color: var(--text-strong);
-}
-
-.expense-list__sort-button svg {
-  flex: 0 0 auto;
+  color: var(--color-text-strong);
 }
 
 .expense-list__table td {
-  color: var(--text);
+  color: var(--color-text);
   font-size: var(--font-size-md);
 }
 
 .expense-list__table td strong {
-  color: var(--text-strong);
+  color: var(--color-text-strong);
 }
 
 .expense-list__badge {

@@ -1,9 +1,10 @@
-﻿.recent-expenses {
+.recent-expenses {
   min-width: 0;
   padding: 18px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-  background: var(--panel-background);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
 }
 
 .recent-expenses__list {
@@ -21,7 +22,7 @@
   gap: var(--spacing-md);
   min-height: 64px;
   padding: var(--spacing-md) 0;
-  border-bottom: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--color-border);
   text-align: left;
 }
 
@@ -40,7 +41,7 @@
 
 .recent-expenses__main > strong {
   overflow: hidden;
-  color: var(--text-strong);
+  color: var(--color-text-strong);
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-bold);
   text-overflow: ellipsis;
@@ -48,34 +49,11 @@
 }
 
 .recent-expenses__main > span {
-  color: var(--text-muted);
+  color: var(--color-text-muted);
   font-size: var(--font-size-sm);
 }
 
-.recent-expenses__meta {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
-  flex-wrap: wrap;
-}
-
-.recent-expenses__badge {
-  min-height: 24px;
-  padding-inline: var(--spacing-sm);
-  font-size: var(--font-size-xs);
-}
-
 .recent-expenses__item b {
-  color: var(--text-strong);
+  color: var(--color-text-strong);
   font-size: var(--font-size-md);
-}
-
-@media (max-width: 560px) {
-  .recent-expenses__item {
-    grid-template-columns: 12px minmax(0, 1fr);
-  }
-
-  .recent-expenses__item b {
-    grid-column: 2;
-  }
 }

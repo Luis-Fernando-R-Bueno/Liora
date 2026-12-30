@@ -1,0 +1,213 @@
+﻿.category-manager__intro,
+.category-manager__list {
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.category-manager__intro {
+  padding: 18px;
+  text-align: left;
+}
+
+.category-manager__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 60px;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-lg);
+}
+
+.category-manager__form .button {
+  width: 100%;
+  min-height: 48px;
+}
+
+.category-manager__form .button svg {
+  transition: transform 0.25s ease;
+}
+
+/* O botão cresce no lugar e o avião, desenhado na diagonal, aponta para a direita. */
+.category-manager__form .button:hover {
+  transform: scale(1.1);
+}
+
+.category-manager__form .button:hover svg {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-manager__form .button:hover {
+    transform: none;
+  }
+
+  .category-manager__form .button svg {
+    transition: none;
+  }
+}
+
+.category-manager__form input {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-md);
+  outline: 0;
+  padding: 0 12px;
+}
+
+.category-manager__feedback {
+  margin-top: var(--spacing-md);
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.category-manager__list {
+  grid-column: 1 / -1;
+  overflow: hidden;
+}
+
+.category-manager__item {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--spacing-md);
+  min-height: 72px;
+  padding: var(--spacing-md) calc(var(--spacing-lg) - var(--spacing-xs));
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.category-manager__item:last-child {
+  border-bottom: 0;
+}
+
+.category-manager__item:hover {
+  background: var(--color-surface-light);
+}
+
+.category-manager__color {
+  width: 12px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background: var(--category-color);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--category-color) 12%, transparent);
+}
+
+.category-manager__main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+/* O texto repetido em ::after dá ao campo a largura do nome. */
+.category-manager__name {
+  display: inline-grid;
+  min-width: 0;
+  margin-left: -10px;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+}
+
+.category-manager__name::after {
+  grid-area: 1 / 1;
+  height: 0;
+  min-width: 40px;
+  overflow: hidden;
+  padding: 0 11px;
+  content: attr(data-nome);
+  visibility: hidden;
+  white-space: pre;
+}
+
+.category-manager__name input {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  outline: 0;
+  background: transparent;
+  color: var(--color-text-strong);
+  cursor: text;
+  text-overflow: ellipsis;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.category-manager__name input:hover {
+  border-color: var(--color-primary-border);
+}
+
+.category-manager__form input:focus,
+.category-manager__name input:focus {
+  border-color: var(--color-primary-focus);
+  background: var(--color-background);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.category-manager__status {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.category-manager__status--ativa {
+  color: var(--color-primary);
+}
+
+.category-manager__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.category-manager__toggle {
+  min-width: 84px;
+}
+
+.category-manager__item .category-manager__feedback {
+  grid-column: 2 / -1;
+  margin-top: 0;
+}
+
+/* Sem espaço para os textos ao lado do nome, os botões viram ícones. */
+@media (max-width: 560px) {
+  .category-manager__item {
+    gap: 12px;
+    padding-inline: 16px;
+  }
+
+  .category-manager__main {
+    flex-wrap: wrap;
+    gap: 0 8px;
+  }
+
+  .category-manager__actions .action-button {
+    width: 42px;
+    min-width: 0;
+    height: 42px;
+    padding: 0;
+  }
+
+  .category-manager__actions .action-button__texto {
+    display: none;
+  }
+
+  .category-manager__actions .action-button__icone {
+    display: block;
+  }
+}

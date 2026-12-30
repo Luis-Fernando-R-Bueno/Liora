@@ -1,24 +1,114 @@
-﻿.expense-form {
+/* Sem corte nas bordas, para a lista de categorias poder passar do modal. */
+.modal-gasto {
+  width: min(640px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: var(--color-surface);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  color: var(--color-text);
+  animation: modal-gasto-entrar 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.modal-gasto::backdrop {
+  background: rgba(20, 20, 20, 0.45);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+/* Com o formulário aberto, a página por trás não rola. */
+html:has(.modal-gasto[open]) {
+  overflow: hidden;
+}
+
+.modal-gasto__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-gasto__topo h2 {
+  color: var(--color-primary);
+  font-family: var(--font-brand);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.modal-gasto__fechar {
+  display: grid;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.modal-gasto__fechar:hover {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.modal-gasto .seletor__lista {
+  max-height: min(290px, 36dvh);
+}
+
+.expense-form {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  height: 100%;
-  padding: 18px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--panel-background);
+  padding: 20px 24px 24px;
   text-align: left;
 }
 
-.expense-form .section-heading h2 {
-  margin-top: 0;
-}
-
+/* Data e valor têm o tamanho do próprio conteúdo; a categoria ocupa o resto. */
 .expense-form__grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
   gap: var(--spacing-md);
   margin-top: var(--spacing-lg);
+}
+
+.expense-form__grid .calendar-field {
+  flex: none;
+}
+
+.expense-form__grid .seletor {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+/* O texto repetido em ::after dá ao campo a largura do valor. */
+.expense-form__value {
+  display: inline-grid;
+  max-width: 100%;
+  font-size: var(--font-size-md);
+}
+
+.expense-form__value::after {
+  grid-area: 1 / 1;
+  height: 0;
+  min-width: 48px;
+  overflow: hidden;
+  padding: 0 15px;
+  content: attr(data-valor);
+  visibility: hidden;
+  white-space: pre;
+}
+
+.expense-form__value input {
+  grid-area: 1 / 1;
+  min-width: 0;
 }
 
 .expense-form label {
@@ -27,68 +117,98 @@
   min-width: 0;
 }
 
-.expense-form label span {
-  color: var(--text-muted);
-  font-family: var(--display);
+.expense-form label > span:first-child {
+  color: var(--color-text-muted);
+  font-family: var(--font-default);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
-  text-transform: uppercase;
 }
 
-.expense-form input,
-.expense-form select {
+.expense-form input {
   width: 100%;
   min-height: 42px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: var(--color-input-bg);
-  color: var(--text);
+  background: var(--color-background);
+  color: var(--color-text);
   font: inherit;
   font-size: var(--font-size-md);
   outline: 0;
   padding: 0 12px;
 }
 
-.expense-form input:focus,
-.expense-form select:focus {
-  border-color: var(--color-accent-border);
-  background: var(--color-input-bg-focus);
-  box-shadow: 0 0 0 2px var(--color-focus-ring);
-}
-
-.expense-form__wide {
-  grid-column: 1 / -1;
+.expense-form input:focus {
+  border-color: var(--color-primary-focus);
+  background: var(--color-background);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
 }
 
 .expense-form__feedback {
   margin-top: var(--spacing-md);
-  color: var(--danger);
+  color: var(--color-danger);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
 }
 
 .expense-form__actions {
   display: flex;
+  flex: 1 1 100%;
   justify-content: flex-end;
   gap: var(--spacing-sm);
-  margin-top: auto;
-  padding-top: var(--spacing-lg);
+}
+
+.expense-form__actions .button {
+  min-height: 42px;
 }
 
 .expense-form__actions .button--primary {
-  flex: 1 1 auto;
-}
-
-.expense-form__actions .button--ghost {
-  flex: 0 0 auto;
+  min-width: 180px;
 }
 
 @media (max-width: 620px) {
-  .expense-form__grid {
-    grid-template-columns: 1fr;
+  .modal-gasto {
+    width: calc(100vw - 20px);
+  }
+
+  .modal-gasto__topo h2 {
+    font-size: 26px;
+  }
+
+  .expense-form {
+    padding: 14px 16px 18px;
   }
 
   .expense-form__actions {
-    flex-direction: column-reverse;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+  }
+
+  .expense-form__actions .button {
+    flex: 1 0 auto;
+  }
+
+  .expense-form__actions .button--primary {
+    min-width: 150px;
+    white-space: nowrap;
+  }
+}
+
+/* Tela baixa (celular deitado): o formulário rola por dentro. */
+@media (max-height: 420px) {
+  .modal-gasto {
+    overflow-y: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-gasto {
+    animation: none;
+  }
+}
+
+@keyframes modal-gasto-entrar {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
   }
 }

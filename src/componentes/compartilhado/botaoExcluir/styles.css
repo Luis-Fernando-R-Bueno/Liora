@@ -1,0 +1,10 @@
+/* Largura fixa, para o botão não mudar de tamanho entre um clique e outro */
+.action-button.botao-excluir {
+  min-width: 100px;
+}
+
+.action-button.botao-excluir--confirmando {
+  border-color: var(--color-danger);
+  background: var(--color-danger);
+  color: var(--color-background);
+}

@@ -1,8 +1,14 @@
-import { Plus, Save, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import CalendarField from '../../../../../componentes/compartilhado/calendarField'
+import Icone from '../../../../../componentes/compartilhado/icone'
+import SeletorDobravel from '../../../../../componentes/compartilhado/seletorDobravel'
 import { isCreditCardCategory, sortCategoriesByName } from '../../../../../utils/categoryUtils'
 import { toInputDate } from '../../../../../utils/dateUtils'
+import {
+  formatCurrencyInput,
+  formatCurrencyTyping,
+  parseLocalizedCurrencyInput,
+} from '../../../../../utils/formatCurrency'
+import CalendarioGastos from '../calendarioGastos'
 import './styles.css'
 
 function getInitialFormData(editingExpense, initialCategoryId, categories) {
@@ -18,8 +24,7 @@ function getInitialFormData(editingExpense, initialCategoryId, categories) {
     return {
       date: editingExpense.date,
       categoryId: hasValidCategory ? editingExpense.categoryId : initialCategoryId,
-      value: String(editingExpense.value),
-      description: editingExpense.description,
+      value: formatCurrencyInput(editingExpense.value),
     }
   }
 
@@ -27,18 +32,19 @@ function getInitialFormData(editingExpense, initialCategoryId, categories) {
     date: toInputDate(),
     categoryId: initialCategoryId,
     value: '',
-    description: '',
   }
 }
 
+// Modal de novo gasto e de edição. Monte só enquanto estiver aberto.
 function ExpenseForm({
   categories,
   editingExpense,
-  focusKey,
+  expenses,
   onAddExpense,
-  onCancelEdit,
+  onClose,
   onUpdateExpense,
 }) {
+  const dialogRef = useRef<HTMLDialogElement>(null)
   const firstInputRef = useRef(null)
   const initialCategoryId = useMemo(() => {
     const activeCategories = categories.filter((category) => category.ativa)
@@ -63,10 +69,11 @@ function ExpenseForm({
   const isEditing = Boolean(editingExpense)
 
   useEffect(() => {
-    if (focusKey > 0) {
+    if (!dialogRef.current?.open) {
+      dialogRef.current?.showModal()
       firstInputRef.current?.focus()
     }
-  }, [focusKey])
+  }, [])
 
   function updateField(field, value) {
     setFormData((currentData) => ({
@@ -75,104 +82,103 @@ function ExpenseForm({
     }))
   }
 
-  function resetForm() {
-    setFormData(getInitialFormData(null, initialCategoryId, categories))
-  }
-
   function handleSubmit(event) {
     event.preventDefault()
 
+    const expenseData = { ...formData, value: parseLocalizedCurrencyInput(formData.value) }
     const success = isEditing
-      ? onUpdateExpense(editingExpense.id, formData)
-      : onAddExpense(formData)
+      ? onUpdateExpense(editingExpense.id, expenseData)
+      : onAddExpense(expenseData)
 
     if (!success) {
       setFeedback('Preencha data, categoria e um valor maior que zero.')
       return
     }
 
-    setFeedback('')
-    resetForm()
-  }
-
-  function handleCancel() {
-    setFeedback('')
-    resetForm()
-    onCancelEdit()
+    dialogRef.current?.close()
   }
 
   return (
-    <form className="expense-form" onSubmit={handleSubmit}>
-      <div className="section-heading">
-        <h2>{isEditing ? 'Editar gasto' : 'Novo gasto'}</h2>
-      </div>
-
-      <div className="expense-form__grid">
-        <CalendarField
-          buttonRef={firstInputRef}
-          label="Data"
-          value={formData.date}
-          onChange={(value) => updateField('date', value)}
-        />
-
-        <label>
-          <span>Categoria</span>
-          <select
-            required
-            value={formData.categoryId}
-            onChange={(event) => updateField('categoryId', event.target.value)}
+    <dialog
+      ref={dialogRef}
+      className="modal-gasto"
+      aria-labelledby="modal-gasto-titulo"
+      onClose={(event) => {
+        // No React, o fechamento do calendário (que fica dentro deste modal) chega até aqui.
+        if (event.target === event.currentTarget) {
+          onClose()
+        }
+      }}
+      onClick={(event) => {
+        // O formulário cobre todo o dialog: clique direto nele é clique no fundo.
+        if (event.target === event.currentTarget) {
+          dialogRef.current?.close()
+        }
+      }}
+    >
+      <form className="expense-form" onSubmit={handleSubmit}>
+        <div className="modal-gasto__topo">
+          <h2 id="modal-gasto-titulo">{isEditing ? 'Editar gasto' : 'Novo gasto'}</h2>
+          <button
+            className="modal-gasto__fechar"
+            type="button"
+            aria-label="Fechar formulário"
+            onClick={() => dialogRef.current?.close()}
           >
-            {availableCategories.map((category) => (
-              <option key={category.id} value={category.id}>
-                {category.nome}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        <label className="expense-form__wide">
-          <span>Valor</span>
-          <input
-            required
-            min="0.01"
-            step="0.01"
-            type="number"
-            value={formData.value}
-            onChange={(event) => updateField('value', event.target.value)}
-            placeholder="0,00"
-          />
-        </label>
-
-        <label className="expense-form__wide">
-          <span>Descrição</span>
-          <input
-            type="text"
-            value={formData.description}
-            onChange={(event) => updateField('description', event.target.value)}
-            placeholder="Mercado, combustível, presente..."
-          />
-        </label>
-      </div>
-
-      {feedback ? <p className="expense-form__feedback">{feedback}</p> : null}
-
-      <div className="expense-form__actions">
-        {isEditing ? (
-          <button className="button button--ghost" type="button" onClick={handleCancel}>
-            <X size={18} aria-hidden="true" />
-            Cancelar
+            <Icone nome="fechar" />
           </button>
-        ) : null}
-        <button className="button button--primary" type="submit">
-          {isEditing ? (
-            <Save size={18} aria-hidden="true" />
-          ) : (
-            <Plus size={18} aria-hidden="true" />
-          )}
-          {isEditing ? 'Salvar alterações' : 'Cadastrar gasto'}
-        </button>
-      </div>
-    </form>
+        </div>
+
+        <div className="expense-form__grid">
+          <CalendarioGastos
+            buttonRef={firstInputRef}
+            gastos={expenses}
+            label="Data"
+            value={formData.date}
+            onChange={(value) => updateField('date', value)}
+          />
+
+          <SeletorDobravel
+            rotulo="Categoria"
+            vazio="Nenhuma categoria"
+            opcoes={availableCategories.map(({ id, nome, cor }) => ({ valor: id, nome, cor }))}
+            valor={formData.categoryId}
+            onChange={(value) => updateField('categoryId', value)}
+          />
+
+          <label>
+            <span>Valor</span>
+            <span className="expense-form__value" data-valor={formData.value || '0,00'}>
+              <input
+                required
+                type="text"
+                inputMode="decimal"
+                size={1}
+                value={formData.value}
+                onChange={(event) => updateField('value', formatCurrencyTyping(event.target.value))}
+                onBlur={() =>
+                  updateField('value', formatCurrencyInput(parseLocalizedCurrencyInput(formData.value)))
+                }
+                placeholder="0,00"
+              />
+            </span>
+          </label>
+
+          <div className="expense-form__actions">
+            {isEditing ? (
+              <button className="button button--ghost" type="button" onClick={() => dialogRef.current?.close()}>
+                Cancelar
+              </button>
+            ) : null}
+            <button className="button button--primary" type="submit">
+              {isEditing ? 'Salvar alterações' : 'Cadastrar gasto'}
+            </button>
+          </div>
+        </div>
+
+        {feedback ? <p className="expense-form__feedback">{feedback}</p> : null}
+      </form>
+    </dialog>
   )
 }
 

@@ -1,0 +1,197 @@
+.estado-vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-lg) var(--spacing-md);
+  text-align: center;
+}
+
+.estado-vazio__desenho {
+  width: min(100%, 480px);
+  height: auto;
+}
+
+/* Só o lugar do camaleão reage ao mouse, mesmo com algo desenhado na frente. */
+.estado-vazio__desenho * {
+  pointer-events: none;
+}
+
+.estado-vazio__desenho .camaleao__alvo {
+  pointer-events: all;
+}
+
+/* Só existe enquanto cai; parada, é igual à folha de baixo. */
+.estado-vazio__folha {
+  opacity: 0;
+  transform-origin: 280px 150px;
+}
+
+.estado-vazio__titulo {
+  margin-top: 16px;
+  color: var(--color-primary);
+  font-family: var(--font-brand);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+@media (max-width: 600px) {
+  .estado-vazio {
+    padding-inline: 0;
+  }
+
+  .estado-vazio__titulo {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .estado-vazio__brilho {
+    animation: estado-vazio-brilho 3s ease-in-out calc(var(--ordem) * -0.7s) infinite alternate;
+  }
+
+  .estado-vazio__balanca {
+    animation: estado-vazio-balanco 2.6s ease-in-out calc(var(--ordem) * -0.9s) infinite alternate;
+  }
+
+  .estado-vazio__balanca--leve {
+    --giro: 1.6deg;
+    --ordem: 2;
+
+    animation-duration: 3.4s;
+  }
+
+  .estado-vazio__vibra {
+    animation: estado-vazio-vibrar 4s linear calc(var(--ordem) * 0.12s) infinite;
+  }
+
+  .estado-vazio__salta {
+    animation: estado-vazio-saltar 4s ease-out calc(var(--ordem) * 0.12s) infinite;
+  }
+
+  .estado-vazio__espia {
+    animation: estado-vazio-flutuar 2.8s ease-in-out calc(var(--ordem) * -0.9s) infinite alternate;
+  }
+
+  .estado-vazio__procura {
+    animation: estado-vazio-procurar 7s ease-in-out infinite;
+  }
+
+  .estado-vazio__folha {
+    animation: estado-vazio-cair 15s ease-in calc(var(--ordem) * 5s + 0.8s) infinite;
+  }
+
+  .estado-vazio__flutua {
+    animation: estado-vazio-flutuar 3s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes estado-vazio-brilho {
+  from {
+    opacity: 0.35;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* As etiquetas balançam a partir do varal, que é a origem de cada uma. */
+@keyframes estado-vazio-balanco {
+  from {
+    transform: rotate(calc(var(--giro, 8deg) * -1));
+  }
+
+  to {
+    transform: rotate(var(--giro, 8deg));
+  }
+}
+
+@keyframes estado-vazio-flutuar {
+  to {
+    transform: translateY(-10px);
+  }
+}
+
+/* Parada na maior parte do tempo; treme no fim de cada ciclo. */
+@keyframes estado-vazio-vibrar {
+  0%,
+  76%,
+  100% {
+    transform: none;
+  }
+
+  78%,
+  84%,
+  90%,
+  96% {
+    transform: translateX(-2.5px) rotate(-1.2deg);
+  }
+
+  81%,
+  87%,
+  93% {
+    transform: translateX(2.5px) rotate(1.2deg);
+  }
+}
+
+@keyframes estado-vazio-saltar {
+  0%,
+  76%,
+  100% {
+    transform: none;
+  }
+
+  82% {
+    transform: translateY(-9px) rotate(-5deg);
+  }
+
+  88% {
+    transform: translateY(0);
+  }
+
+  93% {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+
+@keyframes estado-vazio-procurar {
+  0%,
+  100% {
+    transform: none;
+  }
+
+  25% {
+    transform: translate(16px, -5px) rotate(4deg);
+  }
+
+  50% {
+    transform: translate(3px, 7px) rotate(-1deg);
+  }
+
+  75% {
+    transform: translate(-16px, -3px) rotate(-5deg);
+  }
+}
+
+/* Cada folha cai no primeiro terço do ciclo e espera a vez das outras duas. */
+@keyframes estado-vazio-cair {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+
+  7% {
+    transform: translateY(6px) rotate(calc(var(--lado) * 3deg));
+  }
+
+  22% {
+    opacity: 1;
+  }
+
+  32%,
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--lado) * 110px), 130px) rotate(calc(var(--lado) * 34deg)) scale(0.8);
+  }
+}
