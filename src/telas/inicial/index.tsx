@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react'
+import type { ReactNode } from 'react'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import type { Location } from 'react-router-dom'
 import Menu from '../../componentes/compartilhado/menu'
 import { MonthField } from '../../componentes/compartilhado/calendarField'
 import DashboardCards from './componentes/dashboard/dashboardCards'
@@ -9,36 +11,24 @@ import Gastos from './componentes/gastos'
 import { useControleGastos } from '../../hooks/useControleGastos'
 import Configuracoes from '../configuracoes'
 import Historico from '../historico'
+import type { ExpenseFilters } from '../../types/gastos'
 import { getCurrentMonthKey, shiftMonthKey } from '../../utils/dateUtils'
 import { fromCents, toCents } from '../../utils/formatCurrency'
 import './styles.css'
 
-const INITIAL_FILTERS = {
+const INITIAL_FILTERS: ExpenseFilters = {
   search: '',
   categoryId: 'todos',
   monthKey: '',
 }
 
-const MONTHLY_SALARY_KEY = 'controle-gastos:salario-mensal'
 const MENU_ROUTE_ORDER = ['/painel', '/gastos', '/historico', '/configuracoes']
 
-function loadMonthlySalary() {
-  try {
-    return Number(localStorage.getItem(MONTHLY_SALARY_KEY)) || 0
-  } catch {
-    return 0
-  }
-}
-
-function saveMonthlySalary(value) {
-  localStorage.setItem(MONTHLY_SALARY_KEY, String(Number(value) || 0))
-}
-
-function getMenuRouteIndex(pathname) {
+function getMenuRouteIndex(pathname: string) {
   return MENU_ROUTE_ORDER.indexOf(pathname)
 }
 
-function getMenuAnimationDirection(location) {
+function getMenuAnimationDirection(location: Location) {
   const currentMenuIndex = getMenuRouteIndex(location.pathname)
   const menuTransition = location.state?.menuTransition
 
@@ -65,16 +55,19 @@ function Inicial() {
     dashboard,
     deleteExpense,
     expenses,
+    exportRecords,
     filterExpenses,
     historicalMonths,
+    importRecords,
+    monthlySalary,
     removeCategory,
     storageError,
     toggleCategoryStatus,
     updateCategory,
     updateExpense,
+    updateMonthlySalary,
   } = useControleGastos(dashboardMonthKey)
   const [filters, setFilters] = useState(INITIAL_FILTERS)
-  const [monthlySalary, setMonthlySalary] = useState(loadMonthlySalary)
   const menuAnimationDirection = getMenuAnimationDirection(location)
 
   const filteredExpenses = useMemo(
@@ -85,34 +78,28 @@ function Inicial() {
   const dashboardWithSalary = useMemo(
     () => ({
       ...dashboard,
-      monthlySalary,
       salaryRemaining: fromCents(toCents(monthlySalary) - toCents(dashboard.totalMonth)),
     }),
     [dashboard, monthlySalary],
   )
 
-  function handleUpdateMonthlySalary(value) {
-    setMonthlySalary(value)
-    saveMonthlySalary(value)
-  }
-
-  function handleFilterChange(field, value) {
+  function handleFilterChange(field: keyof ExpenseFilters, value: string) {
     setFilters((currentFilters) => ({
       ...currentFilters,
       [field]: value,
     }))
   }
 
-  function handleShiftDashboardMonth(offset) {
+  function handleShiftDashboardMonth(offset: number) {
     setDashboardMonthKey((currentMonthKey) => shiftMonthKey(currentMonthKey, offset))
   }
 
-  function openDashboardMonth(monthKey) {
+  function openDashboardMonth(monthKey: string) {
     setDashboardMonthKey(monthKey)
     navigate('/painel')
   }
 
-  function renderMenuView(title, element) {
+  function renderMenuView(title: string, element: ReactNode) {
     const animationClass =
       menuAnimationDirection === 'none'
         ? ''
@@ -236,10 +223,12 @@ function Inicial() {
                 categories={categories}
                 monthlySalary={monthlySalary}
                 onAddCategory={addCategory}
+                onExportRecords={exportRecords}
+                onImportRecords={importRecords}
                 onRemoveCategory={removeCategory}
                 onToggleCategory={toggleCategoryStatus}
                 onUpdateCategory={updateCategory}
-                onUpdateMonthlySalary={handleUpdateMonthlySalary}
+                onUpdateMonthlySalary={updateMonthlySalary}
               />
             )}
           />

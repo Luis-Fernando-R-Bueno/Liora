@@ -25,7 +25,7 @@ const NAV_ITEMS = [
   },
 ]
 
-function getCurrentMenuIndex(pathname) {
+function getCurrentMenuIndex(pathname: string) {
   const exactIndex = NAV_ITEMS.findIndex((item) => item.path === pathname)
 
   if (exactIndex !== -1) {

@@ -1,9 +1,10 @@
 import EstadoVazio from '../../../../../componentes/compartilhado/estadoVazio'
+import type { ExpenseWithCategory } from '../../../../../types/gastos'
 import { formatDate } from '../../../../../utils/dateUtils'
 import { formatCurrency } from '../../../../../utils/formatCurrency'
 import './styles.css'
 
-function RecentExpenses({ expenses }) {
+function RecentExpenses({ expenses }: { expenses: ExpenseWithCategory[] }) {
   return (
     <section className="recent-expenses">
       <div className="section-heading">

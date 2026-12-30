@@ -1,7 +1,12 @@
+import type { Dashboard } from '../../../../../types/gastos'
 import { formatCurrency } from '../../../../../utils/formatCurrency'
 import './styles.css'
 
-function DashboardCards({ dashboard }) {
+type Props = {
+  dashboard: Dashboard & { salaryRemaining: number }
+}
+
+function DashboardCards({ dashboard }: Props) {
   const cards = [
     {
       id: 'total',

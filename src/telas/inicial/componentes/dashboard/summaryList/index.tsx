@@ -1,8 +1,15 @@
+import type { SummaryItem } from '../../../../../types/gastos'
 import { formatMonthLabel } from '../../../../../utils/dateUtils'
 import { formatCurrency } from '../../../../../utils/formatCurrency'
 import './styles.css'
 
-function SummaryList({ items, title, type }) {
+type Props = {
+  items: SummaryItem[]
+  title: string
+  type: 'category' | 'month'
+}
+
+function SummaryList({ items, title, type }: Props) {
   const defaultSummaryColor = 'var(--color-primary)'
 
   return (

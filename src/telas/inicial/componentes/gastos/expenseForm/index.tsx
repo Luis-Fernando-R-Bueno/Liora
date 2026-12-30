@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import type { FormEvent } from 'react'
 import Icone from '../../../../../componentes/compartilhado/icone'
 import SeletorDobravel from '../../../../../componentes/compartilhado/seletorDobravel'
+import type { Category, Expense, ExpenseInput, ExpenseWithCategory } from '../../../../../types/gastos'
 import { isCreditCardCategory, sortCategoriesByName } from '../../../../../utils/categoryUtils'
 import { toInputDate } from '../../../../../utils/dateUtils'
 import {
@@ -11,7 +13,27 @@ import {
 import CalendarioGastos from '../calendarioGastos'
 import './styles.css'
 
-function getInitialFormData(editingExpense, initialCategoryId, categories) {
+type FormData = {
+  date: string
+  categoryId: string
+  value: string
+}
+
+type Props = {
+  categories: Category[]
+  // null = novo gasto.
+  editingExpense: Expense | null
+  expenses: ExpenseWithCategory[]
+  onAddExpense: (expense: ExpenseInput) => boolean
+  onClose: () => void
+  onUpdateExpense: (id: string, expense: ExpenseInput) => boolean
+}
+
+function getInitialFormData(
+  editingExpense: Expense | null,
+  initialCategoryId: string,
+  categories: Category[],
+): FormData {
   if (editingExpense) {
     // Se a categoria do gasto não existe mais (ex.: categoria excluída),
     // cair no id original deixaria o <select> sem nenhuma opção
@@ -43,9 +65,9 @@ function ExpenseForm({
   onAddExpense,
   onClose,
   onUpdateExpense,
-}) {
+}: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null)
-  const firstInputRef = useRef(null)
+  const firstInputRef = useRef<HTMLButtonElement>(null)
   const initialCategoryId = useMemo(() => {
     const activeCategories = categories.filter((category) => category.ativa)
     const creditCardCategory = activeCategories.find(isCreditCardCategory)
@@ -66,7 +88,7 @@ function ExpenseForm({
       ),
     [categories, formData.categoryId],
   )
-  const isEditing = Boolean(editingExpense)
+  const isEditing = editingExpense !== null
 
   useEffect(() => {
     if (!dialogRef.current?.open) {
@@ -75,18 +97,18 @@ function ExpenseForm({
     }
   }, [])
 
-  function updateField(field, value) {
+  function updateField(field: keyof FormData, value: string) {
     setFormData((currentData) => ({
       ...currentData,
       [field]: value,
     }))
   }
 
-  function handleSubmit(event) {
+  function handleSubmit(event: FormEvent) {
     event.preventDefault()
 
     const expenseData = { ...formData, value: parseLocalizedCurrencyInput(formData.value) }
-    const success = isEditing
+    const success = editingExpense
       ? onUpdateExpense(editingExpense.id, expenseData)
       : onAddExpense(expenseData)
 

@@ -1,17 +1,35 @@
 import { useMemo, useRef, useState } from 'react'
+import type { FormEvent, KeyboardEvent } from 'react'
 import BotaoExcluir from '../../../../componentes/compartilhado/botaoExcluir'
 import EstadoVazio from '../../../../componentes/compartilhado/estadoVazio'
 import Icone from '../../../../componentes/compartilhado/icone'
+import type { Category } from '../../../../types/gastos'
 import { sortCategoriesByName } from '../../../../utils/categoryUtils'
 import './styles.css'
 
 const INVALID_NAME_MESSAGE = 'Informe um nome único para a categoria.'
 
-function CategoryItem({ category, onRemoveCategory, onToggleCategory, onUpdateCategory }) {
+type CategoryActions = {
+  onRemoveCategory: (id: string) => 'inactive' | 'removed'
+  onToggleCategory: (id: string) => void
+  onUpdateCategory: (id: string, name: string) => boolean
+}
+
+export type CategoryManagerProps = CategoryActions & {
+  categories: Category[]
+  onAddCategory: (name: string) => boolean
+}
+
+function CategoryItem({
+  category,
+  onRemoveCategory,
+  onToggleCategory,
+  onUpdateCategory,
+}: CategoryActions & { category: Category }) {
   const [nameInput, setNameInput] = useState('')
   const [isEditing, setIsEditing] = useState(false)
   const [feedback, setFeedback] = useState('')
-  const inputRef = useRef(null)
+  const inputRef = useRef<HTMLInputElement>(null)
   const isCancelingRef = useRef(false)
   const shownName = isEditing ? nameInput : category.nome
 
@@ -39,13 +57,13 @@ function CategoryItem({ category, onRemoveCategory, onToggleCategory, onUpdateCa
     setFeedback(INVALID_NAME_MESSAGE)
   }
 
-  function handleKeyDown(event) {
+  function handleKeyDown(event: KeyboardEvent) {
     if (event.key === 'Escape') {
       isCancelingRef.current = true
     }
 
     if (event.key === 'Escape' || event.key === 'Enter') {
-      inputRef.current.blur()
+      inputRef.current?.blur()
     }
   }
 
@@ -128,12 +146,12 @@ function CategoryManager({
   onRemoveCategory,
   onToggleCategory,
   onUpdateCategory,
-}) {
+}: CategoryManagerProps) {
   const [newCategoryName, setNewCategoryName] = useState('')
   const [feedback, setFeedback] = useState('')
   const sortedCategories = useMemo(() => sortCategoriesByName(categories), [categories])
 
-  function handleAddCategory(event) {
+  function handleAddCategory(event: FormEvent) {
     event.preventDefault()
     const created = onAddCategory(newCategoryName)
 

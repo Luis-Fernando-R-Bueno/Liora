@@ -1,15 +1,19 @@
+import type { Category, Expense } from '../types/gastos'
 import { getCategoryColor } from '../utils/categoryColors'
+import { normalizeText } from '../utils/normalizeText'
 
+// As chaves mantêm o nome antigo do projeto: trocá-las faria sumir os dados já salvos.
 const STORAGE_KEYS = {
   categories: 'controle-gastos:categories',
   categoryDefaultsVersion: 'controle-gastos:category-defaults-version',
   expenses: 'controle-gastos:expenses',
+  monthlySalary: 'controle-gastos:salario-mensal',
 }
 
 const CATEGORY_DEFAULTS_VERSION = 2
 const SIMULATION_DESCRIPTION_PREFIX = 'Simulação -'
 
-export const DEFAULT_CATEGORIES = [
+export const DEFAULT_CATEGORIES: Category[] = [
   'Cartão de Crédito',
   'Alimentação',
   'Transporte',
@@ -28,7 +32,7 @@ export const DEFAULT_CATEGORIES = [
   createdAt: new Date().toISOString(),
 }))
 
-function readStorage(key, fallback) {
+function readStorage(key: string, fallback: unknown): unknown {
   try {
     const data = localStorage.getItem(key)
     return data ? JSON.parse(data) : fallback
@@ -37,7 +41,7 @@ function readStorage(key, fallback) {
   }
 }
 
-function writeStorage(key, value) {
+function writeStorage(key: string, value: unknown) {
   try {
     localStorage.setItem(key, JSON.stringify(value))
     return true
@@ -46,8 +50,8 @@ function writeStorage(key, value) {
   }
 }
 
-function normalizeCategoryName(name) {
-  const names = {
+function normalizeCategoryName(name: string) {
+  const names: Record<string, string> = {
     Alimentacao: 'Alimentação',
     'Cartao de Credito': 'Cartão de Crédito',
     Dizimo: 'Dízimo',
@@ -56,14 +60,7 @@ function normalizeCategoryName(name) {
   return names[name] ?? name
 }
 
-function normalizeCategoryKey(name) {
-  return String(name)
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-}
-
-function applyCategoryDefaultMigrations(categories) {
+function applyCategoryDefaultMigrations(categories: Category[]) {
   const currentVersion = Number(readStorage(STORAGE_KEYS.categoryDefaultsVersion, 0)) || 0
 
   if (currentVersion >= CATEGORY_DEFAULTS_VERSION) {
@@ -71,12 +68,12 @@ function applyCategoryDefaultMigrations(categories) {
   }
 
   const existingNames = new Set(
-    categories.map((category) => normalizeCategoryKey(category.nome)),
+    categories.map((category) => normalizeText(category.nome)),
   )
   const existingIds = new Set(categories.map((category) => category.id))
   const categoriesToAdd = DEFAULT_CATEGORIES.filter(
     (category) =>
-      category.nome === 'Estética' && !existingNames.has(normalizeCategoryKey(category.nome)),
+      category.nome === 'Estética' && !existingNames.has(normalizeText(category.nome)),
   ).map((category) => ({
     ...category,
     id: existingIds.has(category.id) ? 'categoria-padrao-estetica' : category.id,
@@ -87,7 +84,7 @@ function applyCategoryDefaultMigrations(categories) {
   return [...categories, ...categoriesToAdd]
 }
 
-export function loadCategories() {
+export function loadCategories(): Category[] {
   const storedCategories = readStorage(STORAGE_KEYS.categories, DEFAULT_CATEGORIES)
 
   if (!Array.isArray(storedCategories)) {
@@ -100,7 +97,7 @@ export function loadCategories() {
     return []
   }
 
-  const categories = storedCategories.map((category, index) => {
+  const categories = storedCategories.map((category: Partial<Category>, index) => {
     const nome = normalizeCategoryName(category.nome ?? 'Categoria')
 
     return {
@@ -115,11 +112,11 @@ export function loadCategories() {
   return applyCategoryDefaultMigrations(categories)
 }
 
-export function saveCategories(categories) {
+export function saveCategories(categories: Category[]) {
   return writeStorage(STORAGE_KEYS.categories, categories)
 }
 
-export function loadExpenses() {
+export function loadExpenses(): Expense[] {
   const storedExpenses = readStorage(STORAGE_KEYS.expenses, [])
 
   if (!Array.isArray(storedExpenses)) {
@@ -142,6 +139,14 @@ export function loadExpenses() {
     )
 }
 
-export function saveExpenses(expenses) {
+export function saveExpenses(expenses: Expense[]) {
   return writeStorage(STORAGE_KEYS.expenses, expenses)
+}
+
+export function loadMonthlySalary() {
+  return Number(readStorage(STORAGE_KEYS.monthlySalary, 0)) || 0
+}
+
+export function saveMonthlySalary(value: number) {
+  return writeStorage(STORAGE_KEYS.monthlySalary, value)
 }

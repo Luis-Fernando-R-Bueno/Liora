@@ -1,11 +1,29 @@
 import { useMemo, useState } from 'react'
 import BotaoExcluir from '../../../../../componentes/compartilhado/botaoExcluir'
 import EstadoVazio from '../../../../../componentes/compartilhado/estadoVazio'
+import type { ExpenseWithCategory } from '../../../../../types/gastos'
 import { formatDate } from '../../../../../utils/dateUtils'
 import { formatCurrency } from '../../../../../utils/formatCurrency'
 import './styles.css'
 
-const SORT_COLUMNS = [
+type Direction = 'asc' | 'desc'
+
+type SortColumn = {
+  key: 'date' | 'category' | 'value'
+  label: string
+  defaultDirection: Direction
+  getValue: (expense: ExpenseWithCategory) => string | number
+}
+
+type Props = {
+  expenses: ExpenseWithCategory[]
+  // Diferencia "ainda não há gastos" de "a busca não encontrou nada".
+  hasAnyExpense: boolean
+  onDeleteExpense: (id: string) => void
+  onEditExpense: (expense: ExpenseWithCategory) => void
+}
+
+const SORT_COLUMNS: SortColumn[] = [
   {
     key: 'date',
     label: 'Data',
@@ -26,7 +44,7 @@ const SORT_COLUMNS = [
   },
 ]
 
-function compareValues(a, b, direction) {
+function compareValues(a: string | number, b: string | number, direction: Direction) {
   const multiplier = direction === 'asc' ? 1 : -1
 
   if (typeof a === 'number' && typeof b === 'number') {
@@ -36,8 +54,8 @@ function compareValues(a, b, direction) {
   return String(a).localeCompare(String(b), 'pt-BR', { numeric: true }) * multiplier
 }
 
-function ExpenseList({ expenses, onDeleteExpense, onEditExpense }) {
-  const [sortConfig, setSortConfig] = useState({
+function ExpenseList({ expenses, hasAnyExpense, onDeleteExpense, onEditExpense }: Props) {
+  const [sortConfig, setSortConfig] = useState<{ key: SortColumn['key']; direction: Direction }>({
     key: 'date',
     direction: 'desc',
   })
@@ -64,7 +82,7 @@ function ExpenseList({ expenses, onDeleteExpense, onEditExpense }) {
     })
   }, [expenses, sortConfig])
 
-  function handleSort(column) {
+  function handleSort(column: SortColumn) {
     setSortConfig((currentConfig) => {
       if (currentConfig.key !== column.key) {
         return {
@@ -83,7 +101,7 @@ function ExpenseList({ expenses, onDeleteExpense, onEditExpense }) {
   if (expenses.length === 0) {
     return (
       <section className="expense-list">
-        <EstadoVazio tipo="busca" />
+        <EstadoVazio tipo={hasAnyExpense ? 'busca' : 'semGastos'} />
       </section>
     )
   }

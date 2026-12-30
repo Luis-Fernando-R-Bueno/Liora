@@ -1,4 +1,4 @@
-const CACHE_NAME = 'controle-gastos-pwa-v27'
+const CACHE_NAME = 'liora-pwa-v28'
 const APP_SHELL_URLS = [
   '/',
   '/index.html',

@@ -243,6 +243,7 @@ function CenaEtiquetas() {
 
 const ESTADOS = {
   gastosRecentes: { Cena: CenaCarteira, titulo: 'Seus gastos vão aparecer aqui' },
+  semGastos: { Cena: CenaCarteira, titulo: 'Cadastre seu primeiro gasto' },
   busca: { Cena: CenaLupa, titulo: 'Nada por aqui' },
   historico: { Cena: CenaCalendario, titulo: 'Os meses anteriores vão aparecer aqui' },
   categorias: { Cena: CenaEtiquetas, titulo: 'Crie sua primeira categoria' },

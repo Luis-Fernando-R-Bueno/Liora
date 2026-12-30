@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import type { Ref } from 'react'
 import ModalCalendario, { BlocoCalendario } from '../../../../../componentes/compartilhado/modalCalendario'
 import type { Gasto } from '../../../../../componentes/compartilhado/modalCalendario'
 import { formatDate, formatMonthLabel, getMonthKey, shiftMonthKey, toInputDate } from '../../../../../utils/dateUtils'
@@ -12,6 +13,14 @@ type CalendarioProps = {
   valor: string
   aoEscolher: (data: string) => void
   aoFechar: () => void
+}
+
+type CampoProps = {
+  buttonRef: Ref<HTMLButtonElement>
+  gastos: Gasto[]
+  label: string
+  onChange: (data: string) => void
+  value: string
 }
 
 function somarDias(chave: string, dias: number) {
@@ -86,7 +95,7 @@ function Calendario({ gastos, valor, aoEscolher, aoFechar }: CalendarioProps) {
 }
 
 // Campo de data que abre o calendário do mês, com os gastos já cadastrados.
-function CalendarioGastos({ buttonRef, gastos, label, onChange, value }) {
+function CalendarioGastos({ buttonRef, gastos, label, onChange, value }: CampoProps) {
   const [aberto, setAberto] = useState(false)
 
   return (

@@ -1,28 +1,32 @@
-﻿.expense-data-actions {
-  display: flex;
+.expense-data-actions {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-md);
-  min-width: 0;
-  padding: 14px;
+  gap: var(--spacing-md) var(--spacing-lg);
+  padding: 18px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
 }
 
+.expense-data-actions__intro p {
+  margin-top: var(--spacing-sm);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
 .expense-data-actions__buttons {
   display: flex;
-  align-items: center;
   gap: var(--spacing-sm);
-  flex-wrap: wrap;
 }
 
 .expense-data-actions__feedback {
+  grid-column: 1 / -1;
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
-  text-align: right;
 }
 
 .expense-data-actions__feedback--error {
@@ -31,19 +35,10 @@
 
 @media (max-width: 720px) {
   .expense-data-actions {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .expense-data-actions__buttons {
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .expense-data-actions__buttons .button {
-    width: 100%;
-  }
-
-  .expense-data-actions__feedback {
-    text-align: left;
+    flex: 1;
   }
 }

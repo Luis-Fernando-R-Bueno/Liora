@@ -1,17 +1,21 @@
 import { useState } from 'react'
 import EstadoVazio from '../../componentes/compartilhado/estadoVazio'
+import type { HistoricalMonth } from '../../types/gastos'
 import { formatMonthLabel } from '../../utils/dateUtils'
 import { formatCurrency } from '../../utils/formatCurrency'
 import './styles.css'
 
-function sortCategoriesByTotal(categories) {
-  return Object.values(categories as Record<string, { id: string; label: string; total: number }>).sort(
-    (a, b) => b.total - a.total,
-  )
+type Props = {
+  months: HistoricalMonth[]
+  onOpenMonth: (monthKey: string) => void
 }
 
-function Historico({ months, onOpenMonth }) {
-  const [openMonthId, setOpenMonthId] = useState(null)
+function sortCategoriesByTotal(categories: HistoricalMonth['categories']) {
+  return Object.values(categories).sort((a, b) => b.total - a.total)
+}
+
+function Historico({ months, onOpenMonth }: Props) {
+  const [openMonthId, setOpenMonthId] = useState<string | null>(null)
 
   return (
     <section className="historico" aria-label="Histórico mensal">

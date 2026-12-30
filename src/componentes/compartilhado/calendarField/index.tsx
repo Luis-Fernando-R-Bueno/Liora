@@ -1,17 +1,29 @@
 import { useState } from 'react'
 import { formatMonthLabel, getCurrentMonthKey, getMonthKey, shiftMonthKey } from '../../../utils/dateUtils'
 import ModalCalendario, { BlocoCalendario } from '../modalCalendario'
+import type { Gasto } from '../modalCalendario'
 import './styles.css'
 
-function getMonthName(monthKey) {
+type MonthCalendarProps = {
+  expenses: Gasto[]
+  onChange: (monthKey: string) => void
+  onClose: () => void
+  value: string
+}
+
+type MonthFieldProps = Omit<MonthCalendarProps, 'onClose'> & {
+  label: string
+}
+
+function getMonthName(monthKey: string) {
   return formatMonthLabel(monthKey).split(' ')[0]
 }
 
-function getShortMonthLabel(monthKey) {
+function getShortMonthLabel(monthKey: string) {
   return `${getMonthName(monthKey).slice(0, 3)}/${monthKey.slice(0, 4)}`
 }
 
-function MonthCalendar({ expenses, onChange, onClose, value }) {
+function MonthCalendar({ expenses, onChange, onClose, value }: MonthCalendarProps) {
   const currentMonthKey = getCurrentMonthKey()
   // O mês com o foco também define o ano aberto.
   const [focusedMonth, setFocusedMonth] = useState(value)
@@ -52,7 +64,7 @@ function MonthCalendar({ expenses, onChange, onClose, value }) {
   )
 }
 
-export function MonthField({ expenses, label, onChange, value }) {
+export function MonthField({ expenses, label, onChange, value }: MonthFieldProps) {
   const [isOpen, setIsOpen] = useState(false)
 
   return (

@@ -1,5 +1,9 @@
 import { useRef, useState } from 'react'
+import type { KeyboardEvent } from 'react'
 import CategoryManager from './componentes/categoryManager'
+import type { CategoryManagerProps } from './componentes/categoryManager'
+import ExpenseDataActions from './componentes/expenseDataActions'
+import type { ExpenseDataActionsProps } from './componentes/expenseDataActions'
 import {
   formatCurrency,
   formatCurrencyInput,
@@ -8,19 +12,28 @@ import {
 } from '../../utils/formatCurrency'
 import './styles.css'
 
+type Props = CategoryManagerProps &
+  ExpenseDataActionsProps & {
+    monthlySalary: number
+    // Devolve se conseguiu salvar.
+    onUpdateMonthlySalary: (value: number) => boolean
+  }
+
 function Configuracoes({
   categories,
-  monthlySalary = 0,
+  monthlySalary,
   onAddCategory,
+  onExportRecords,
+  onImportRecords,
   onRemoveCategory,
   onToggleCategory,
   onUpdateCategory,
   onUpdateMonthlySalary,
-}) {
+}: Props) {
   const [salaryInput, setSalaryInput] = useState('')
   const [salaryFeedback, setSalaryFeedback] = useState('')
   const [isEditingSalary, setIsEditingSalary] = useState(false)
-  const salaryInputRef = useRef(null)
+  const salaryInputRef = useRef<HTMLInputElement>(null)
   const isCancelingRef = useRef(false)
 
   function handleStartEditSalary() {
@@ -52,15 +65,16 @@ function Configuracoes({
     setIsEditingSalary(false)
 
     if (nextSalary !== monthlySalary) {
-      onUpdateMonthlySalary(nextSalary)
-      setSalaryFeedback(nextSalary > 0 ? 'Salário salvo.' : 'Salário removido.')
+      const saved = onUpdateMonthlySalary(nextSalary)
+      const successMessage = nextSalary > 0 ? 'Salário salvo.' : 'Salário removido.'
+      setSalaryFeedback(saved ? successMessage : 'Não foi possível salvar o salário.')
     }
   }
 
-  function handleSalaryKeyDown(event) {
+  function handleSalaryKeyDown(event: KeyboardEvent) {
     if (event.key === 'Escape') {
       isCancelingRef.current = true
-      salaryInputRef.current.blur()
+      salaryInputRef.current?.blur()
     }
   }
 
@@ -70,7 +84,7 @@ function Configuracoes({
         className="salario-config"
         onSubmit={(event) => {
           event.preventDefault()
-          salaryInputRef.current.blur()
+          salaryInputRef.current?.blur()
         }}
       >
         <label>
@@ -106,6 +120,8 @@ function Configuracoes({
         onToggleCategory={onToggleCategory}
         onUpdateCategory={onUpdateCategory}
       />
+
+      <ExpenseDataActions onExportRecords={onExportRecords} onImportRecords={onImportRecords} />
     </section>
   )
 }

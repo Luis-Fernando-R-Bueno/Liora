@@ -1,3 +1,5 @@
+import { normalizeText } from './normalizeText'
+
 export const categoryColors = {
   'Cartão de Crédito': 'var(--category-credit-card)',
   Alimentação: 'var(--category-food)',
@@ -23,30 +25,19 @@ const fallbackCategoryColors = [
   'var(--category-fallback-mint)',
 ]
 
-function normalizeCategoryColorKey(name) {
-  return String(name)
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-}
-
-function hashCategoryName(name) {
-  return normalizeCategoryColorKey(name)
+function hashCategoryName(name: string) {
+  return normalizeText(name)
     .split('')
     .reduce((hash, char) => hash + char.charCodeAt(0), 0)
 }
 
-const normalizedCategoryColors = Object.entries(categoryColors).reduce(
-  (acc, [name, color]) => ({
-    ...acc,
-    [normalizeCategoryColorKey(name)]: color,
-  }),
-  {},
+const normalizedCategoryColors = new Map(
+  Object.entries(categoryColors).map(([name, color]) => [normalizeText(name), color]),
 )
 
-export function getCategoryColor(name, fallbackIndex = 0) {
-  const normalizedName = normalizeCategoryColorKey(name)
-  const mappedColor = normalizedCategoryColors[normalizedName]
+export function getCategoryColor(name: string, fallbackIndex = 0) {
+  const normalizedName = normalizeText(name)
+  const mappedColor = normalizedCategoryColors.get(normalizedName)
 
   if (mappedColor) {
     return mappedColor

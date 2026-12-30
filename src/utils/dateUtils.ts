@@ -1,3 +1,5 @@
+import type { Expense } from '../types/gastos'
+
 const MONTH_NAMES = [
   'Janeiro',
   'Fevereiro',
@@ -13,7 +15,7 @@ const MONTH_NAMES = [
   'Dezembro',
 ]
 
-function padDatePart(value) {
+function padDatePart(value: number) {
   return String(value).padStart(2, '0')
 }
 
@@ -30,7 +32,7 @@ export function getCurrentMonthKey() {
   return `${today.getFullYear()}-${padDatePart(today.getMonth() + 1)}`
 }
 
-export function getMonthKey(dateValue) {
+export function getMonthKey(dateValue: string) {
   if (!dateValue) {
     return ''
   }
@@ -38,7 +40,7 @@ export function getMonthKey(dateValue) {
   return String(dateValue).slice(0, 7)
 }
 
-export function shiftMonthKey(monthKey, offset) {
+export function shiftMonthKey(monthKey: string, offset: number) {
   const [year, month] = String(monthKey || getCurrentMonthKey())
     .split('-')
     .map(Number)
@@ -47,7 +49,17 @@ export function shiftMonthKey(monthKey, offset) {
   return `${date.getFullYear()}-${padDatePart(date.getMonth() + 1)}`
 }
 
-export function formatDate(dateValue) {
+/** Data existente no formato AAAA-MM-DD. */
+export function isValidDate(dateValue: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateValue)) {
+    return false
+  }
+
+  const [year, month, day] = dateValue.split('-').map(Number)
+  return toInputDate(new Date(year, month - 1, day)) === dateValue
+}
+
+export function formatDate(dateValue: string) {
   if (!dateValue) {
     return '-'
   }
@@ -58,7 +70,7 @@ export function formatDate(dateValue) {
   return new Intl.DateTimeFormat('pt-BR').format(date)
 }
 
-export function formatMonthLabel(monthKey) {
+export function formatMonthLabel(monthKey: string) {
   if (!monthKey) {
     return 'Sem mês'
   }
@@ -67,7 +79,10 @@ export function formatMonthLabel(monthKey) {
   return `${MONTH_NAMES[Number(month) - 1]} ${year}`
 }
 
-export function compareExpensesByDate(a, b) {
+export function compareExpensesByDate(
+  a: Pick<Expense, 'date' | 'createdAt'>,
+  b: Pick<Expense, 'date' | 'createdAt'>,
+) {
   const dateDiff = String(b.date).localeCompare(String(a.date))
 
   if (dateDiff !== 0) {

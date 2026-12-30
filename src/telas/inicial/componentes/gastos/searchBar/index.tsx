@@ -2,8 +2,13 @@ import { useRef } from 'react'
 import Icone from '../../../../../componentes/compartilhado/icone'
 import './styles.css'
 
-function SearchBar({ value, onChange }) {
-  const inputRef = useRef(null)
+type Props = {
+  value: string
+  onChange: (value: string) => void
+}
+
+function SearchBar({ value, onChange }: Props) {
+  const inputRef = useRef<HTMLInputElement>(null)
 
   return (
     <div className="search-bar">

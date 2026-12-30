@@ -2,28 +2,44 @@ import { useMemo, useState } from 'react'
 import Icone from '../../../../../componentes/compartilhado/icone'
 import ModalFiltro from '../modalFiltro'
 import SearchBar from '../searchBar'
+import type { Category, ExpenseFilters as Filters } from '../../../../../types/gastos'
 import { sortCategoriesByName } from '../../../../../utils/categoryUtils'
 import { formatMonthLabel } from '../../../../../utils/dateUtils'
 import './styles.css'
 
+type Props = {
+  categories: Category[]
+  filters: Filters
+  onAdd: () => void
+  onChange: (field: keyof Filters, value: string) => void
+  onClear: () => void
+}
+
+type ActiveFilter = {
+  field: keyof Filters
+  emptyValue: string
+  label: string
+  value: string
+}
+
 // Barra de pesquisa no modelo do winged-lion: novo gasto, busca e filtro.
-function ExpenseFilters({ categories, filters, onAdd, onChange, onClear }) {
+function ExpenseFilters({ categories, filters, onAdd, onChange, onClear }: Props) {
   const [isOpen, setIsOpen] = useState(false)
   const sortedCategories = useMemo(() => sortCategoriesByName(categories), [categories])
-  const activeFilters = [
-    filters.categoryId !== 'todos' && {
-      field: 'categoryId',
+  const activeFilters: ActiveFilter[] = [
+    filters.categoryId !== 'todos' ? {
+      field: 'categoryId' as const,
       emptyValue: 'todos',
       label: 'Categoria',
       value: categories.find((category) => category.id === filters.categoryId)?.nome ?? '-',
-    },
-    filters.monthKey && {
-      field: 'monthKey',
+    } : null,
+    filters.monthKey ? {
+      field: 'monthKey' as const,
       emptyValue: '',
       label: 'Mês',
       value: formatMonthLabel(filters.monthKey),
-    },
-  ].filter(Boolean)
+    } : null,
+  ].filter((filter) => filter !== null)
 
   return (
     <section className="expense-filters" aria-label="Pesquisa de gastos">
