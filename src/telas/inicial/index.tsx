@@ -10,6 +10,7 @@ import RecentExpenses from './componentes/dashboard/recentExpenses'
 import SummaryList from './componentes/dashboard/summaryList'
 import Gastos from './componentes/gastos'
 import { useControleGastos } from '../../hooks/useControleGastos'
+import { useRolagemPorPagina } from '../../hooks/useRolagemPorPagina'
 import Configuracoes from '../configuracoes'
 import Historico from '../historico'
 import type { ExpenseFilters } from '../../types/gastos'
@@ -45,9 +46,19 @@ function getMenuAnimationDirection(location: Location) {
   return menuTransition.toIndex > menuTransition.fromIndex ? 'forward' : 'backward'
 }
 
+// O CSS precisa da altura dos resumos para saber onde prendê-los na tela.
+function medirResumos(elemento: HTMLDivElement) {
+  const observador = new ResizeObserver(() => {
+    elemento.style.setProperty('--resumos-altura', `${elemento.offsetHeight}px`)
+  })
+  observador.observe(elemento)
+  return () => observador.disconnect()
+}
+
 function Inicial() {
   const location = useLocation()
   const navigate = useNavigate()
+  const esquecerRolagem = useRolagemPorPagina(location.pathname)
   const [dashboardMonthKey, setDashboardMonthKey] = useState(getCurrentMonthKey)
   const {
     addCategory,
@@ -97,6 +108,8 @@ function Inicial() {
 
   function openDashboardMonth(monthKey: string) {
     setDashboardMonthKey(monthKey)
+    // Um mês escolhido no histórico é visto desde o começo.
+    esquecerRolagem('/painel')
     navigate('/painel')
   }
 
@@ -139,34 +152,38 @@ function Inicial() {
                 <div className="pagina-inicial__opening">
                   <DashboardCards dashboard={dashboardWithSalary} />
 
-                  <div className="pagina-inicial__summary-grid">
+                  <div className="pagina-inicial__summary-grid" ref={medirResumos}>
                     <SummaryList items={dashboard.categorySummary} type="category" />
                     <SummaryList items={dashboard.monthSummary} type="month" />
                   </div>
+
+                  <div className="pagina-inicial__final">
+                    <div className="pagina-inicial__final-content">
+                      <div className="pagina-inicial__dashboard-toolbar">
+                        <BotaoSeta
+                          direcao="voltar"
+                          rotulo="Mês anterior"
+                          onClick={() => handleShiftDashboardMonth(-1)}
+                        />
+
+                        <MonthField
+                          label=""
+                          expenses={expenses}
+                          value={dashboardMonthKey}
+                          onChange={setDashboardMonthKey}
+                        />
+
+                        <BotaoSeta
+                          direcao="avancar"
+                          rotulo="Próximo mês"
+                          onClick={() => handleShiftDashboardMonth(1)}
+                        />
+                      </div>
+
+                      <RecentExpenses expenses={dashboard.recentExpenses} />
+                    </div>
+                  </div>
                 </div>
-
-                <div className="pagina-inicial__dashboard-toolbar">
-                  <BotaoSeta
-                    direcao="voltar"
-                    rotulo="Mês anterior"
-                    onClick={() => handleShiftDashboardMonth(-1)}
-                  />
-
-                  <MonthField
-                    label=""
-                    expenses={expenses}
-                    value={dashboardMonthKey}
-                    onChange={setDashboardMonthKey}
-                  />
-
-                  <BotaoSeta
-                    direcao="avancar"
-                    rotulo="Próximo mês"
-                    onClick={() => handleShiftDashboardMonth(1)}
-                  />
-                </div>
-
-                <RecentExpenses expenses={dashboard.recentExpenses} />
               </section>,
               true,
             )}

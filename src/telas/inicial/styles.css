@@ -5,29 +5,51 @@
 
 .pagina-inicial__main {
   --pagina-topo: 48px;
+  --pagina-base: 80px;
 
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   width: min(100%, 1100px);
   margin: 0 auto;
-  padding: var(--pagina-topo) 24px 80px;
+  padding: var(--pagina-topo) 24px var(--pagina-base);
 }
 
-/* De ponta a ponta. O carrossel fica preso embaixo do menu enquanto os resumos
-   sobem por cima dele; ao cobrir a tela, os resumos também ficam presos. O fim
-   deste bloco é o que solta os dois. */
+/* Três blocos de ponta a ponta, um subindo por cima do outro: o carrossel, os
+   resumos e os gastos recentes. Cada um fica preso embaixo do menu enquanto o
+   seguinte o cobre. */
 .pagina-inicial__opening {
+  --bloco-altura: calc(100svh - var(--menu-altura));
+  /* Quanto se rola com os resumos travados, antes de o próximo bloco subir. */
+  --trava: 60svh;
+
   position: relative;
   width: 100vw;
-  margin-inline: calc(50% - 50vw);
+  /* Vai até o fim da página, para o último bloco parar encaixado no menu. */
+  margin: 0 calc(50% - 50vw) calc(-1 * var(--pagina-base));
 }
 
-/* Quanto se rola com os resumos travados na tela, antes de a página seguir. */
-.pagina-inicial__opening::after {
-  display: block;
-  height: 60svh;
-  content: '';
+.pagina-inicial__final {
+  position: relative;
+  z-index: 2;
+  /* Do tamanho exato da tela: a página termina com ele encaixado no menu, sem
+     cortar o filtro de mês. O que não couber rola dentro do cartão. */
+  height: var(--bloco-altura);
+  margin-top: var(--trava);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-background);
+}
+
+.pagina-inicial__final-content {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(4px, 2svh, 20px);
+  width: min(100%, 1100px);
+  height: 100%;
+  margin: 0 auto;
+  padding: clamp(10px, 4svh, 32px) 24px;
 }
 
 /* O carrossel encosta no menu; com um aviso acima dele, respeita o espaço. */
@@ -92,21 +114,22 @@
    menu. Com muitos itens, cresce. */
 .pagina-inicial__summary-grid {
   position: sticky;
-  top: var(--menu-altura);
+  /* Se couber na tela, para embaixo do menu. Se for mais alto, rola até o fim dele
+     aparecer e só então para, para nada ser coberto antes de ser visto. */
+  top: min(var(--menu-altura), 100svh - var(--resumos-altura, 0px));
   display: grid;
   grid-template-rows: minmax(clamp(24px, 5vh, 56px), 1fr) auto auto minmax(clamp(24px, 5vh, 56px), 1fr);
   grid-template-columns: repeat(2, minmax(0, 1fr));
   z-index: 1;
-  min-height: calc(100svh - var(--menu-altura));
-  border-bottom: 1px solid var(--color-border);
+  min-height: var(--bloco-altura);
   background: var(--color-background);
-  box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.35);
 }
 
 .pagina-inicial__summary-grid .summary-list + .summary-list {
   border-left: 1px solid var(--color-border);
 }
 
+/* Um resumo por tela, mas os dois são um bloco só. */
 @media (max-width: 760px) {
   .pagina-inicial__summary-grid {
     grid-template-rows: none;
@@ -116,7 +139,7 @@
   .pagina-inicial__summary-grid .summary-list {
     grid-row: auto;
     grid-template-rows: minmax(24px, 1fr) auto auto minmax(24px, 1fr);
-    min-height: calc(100svh - var(--menu-altura));
+    min-height: var(--bloco-altura);
   }
 
   .pagina-inicial__summary-grid .summary-list + .summary-list {
@@ -128,8 +151,13 @@
 @media (max-width: 720px) {
   .pagina-inicial__main {
     --pagina-topo: 32px;
+    --pagina-base: 56px;
 
-    padding: var(--pagina-topo) 16px 56px;
+    padding: var(--pagina-topo) 16px var(--pagina-base);
+  }
+
+  .pagina-inicial__final-content {
+    padding-inline: 16px;
   }
 
   .pagina-inicial__dashboard-toolbar {
