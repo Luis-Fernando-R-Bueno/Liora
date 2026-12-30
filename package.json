@@ -9,7 +9,7 @@
     "check": "tsc -b --noEmit",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "node testar.mjs"
   },
   "dependencies": {
     "@fontsource/fredoka": "^6.0.0",

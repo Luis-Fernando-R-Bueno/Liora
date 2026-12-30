@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import type { Location } from 'react-router-dom'
 import Menu from '../../componentes/compartilhado/menu'
+import BotaoSeta from '../../componentes/compartilhado/botaoSeta'
 import { MonthField } from '../../componentes/compartilhado/calendarField'
 import DashboardCards from './componentes/dashboard/dashboardCards'
 import RecentExpenses from './componentes/dashboard/recentExpenses'
@@ -99,7 +100,7 @@ function Inicial() {
     navigate('/painel')
   }
 
-  function renderMenuView(title: string, element: ReactNode) {
+  function renderMenuView(title: string, element: ReactNode, hideTitle = false) {
     const animationClass =
       menuAnimationDirection === 'none'
         ? ''
@@ -110,7 +111,7 @@ function Inicial() {
         className={`pagina-inicial__route-transition${animationClass}`}
         key={location.pathname}
       >
-        <h1 className="title">{title}</h1>
+        <h1 className={hideTitle ? 'visually-hidden' : 'title'}>{title}</h1>
         {element}
       </div>
     )
@@ -135,16 +136,21 @@ function Inicial() {
             element={renderMenuView(
               'Painel',
               <section className="pagina-inicial__view" aria-label="Painel mensal">
+                <div className="pagina-inicial__opening">
+                  <DashboardCards dashboard={dashboardWithSalary} />
+
+                  <div className="pagina-inicial__summary-grid">
+                    <SummaryList items={dashboard.categorySummary} type="category" />
+                    <SummaryList items={dashboard.monthSummary} type="month" />
+                  </div>
+                </div>
+
                 <div className="pagina-inicial__dashboard-toolbar">
-                  <button
-                    className="action-button pagina-inicial__month-nav"
-                    type="button"
+                  <BotaoSeta
+                    direcao="voltar"
+                    rotulo="Mês anterior"
                     onClick={() => handleShiftDashboardMonth(-1)}
-                    aria-label="Mês anterior"
-                    title="Mês anterior"
-                  >
-                    Anterior
-                  </button>
+                  />
 
                   <MonthField
                     label=""
@@ -153,34 +159,16 @@ function Inicial() {
                     onChange={setDashboardMonthKey}
                   />
 
-                  <button
-                    className="action-button pagina-inicial__month-nav"
-                    type="button"
+                  <BotaoSeta
+                    direcao="avancar"
+                    rotulo="Próximo mês"
                     onClick={() => handleShiftDashboardMonth(1)}
-                    aria-label="Próximo mês"
-                    title="Próximo mês"
-                  >
-                    Próximo
-                  </button>
+                  />
                 </div>
-
-                <DashboardCards dashboard={dashboardWithSalary} />
 
                 <RecentExpenses expenses={dashboard.recentExpenses} />
-
-                <div className="pagina-inicial__summary-grid">
-                  <SummaryList
-                    items={dashboard.categorySummary}
-                    title="Resumo por categoria"
-                    type="category"
-                  />
-                  <SummaryList
-                    items={dashboard.monthSummary}
-                    title="Resumo por mês"
-                    type="month"
-                  />
-                </div>
-              </section>
+              </section>,
+              true,
             )}
           />
 

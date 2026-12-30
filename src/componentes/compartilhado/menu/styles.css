@@ -71,7 +71,6 @@
 @media (max-width: 700px) {
   /* No Benjamim são duas linhas (marca e links); aqui há só a dos links. */
   .menu {
-    height: 64px;
     padding: 10px 12px;
     grid-template-columns: 1fr;
   }

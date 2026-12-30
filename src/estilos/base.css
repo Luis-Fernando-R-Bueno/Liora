@@ -9,7 +9,8 @@
 
 html {
   min-height: 100%;
-  scrollbar-color: var(--color-border) var(--color-background);
+  /* A página continua rolando, só não mostra a barra. */
+  scrollbar-width: none;
 }
 
 body {
@@ -52,6 +53,16 @@ button:focus-visible {
   line-height: 1.1;
   text-align: center;
   text-shadow: 4px 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* Some da tela, mas continua disponível para leitores de tela. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .section-heading {
@@ -127,8 +138,9 @@ button:focus-visible {
   transition: var(--transition-default);
 }
 
+/* Engrossa o texto pelo contorno: mudar o font-weight mudaria a largura do botão. */
 .action-button:hover {
-  transform: translateY(-2px);
+  -webkit-text-stroke: 0.6px currentColor;
 }
 
 /* Os botões mostram o texto; onde falta espaço, a tela troca pelo ícone. */
@@ -191,8 +203,7 @@ button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .button:hover,
-  .action-button:hover {
+  .button:hover {
     transform: none;
   }
 }

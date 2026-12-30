@@ -1,89 +1,254 @@
+/* Um carrossel da largura de onde está, com a altura exata da tela abaixo do menu. */
 .dashboard-cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-}
-
-.dashboard-card {
+  /* As camadas dos quadros valem só aqui dentro, sem passar por cima do menu. */
+  isolation: isolate;
   display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  min-height: 138px;
-  padding: 18px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  flex-direction: column;
+  height: calc(100svh - var(--menu-altura));
+  /* Em telas muito baixas (celular deitado), cresce em vez de cortar o conteúdo. */
+  min-height: 300px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--color-border);
   background: var(--color-surface);
-  box-shadow: var(--shadow-card);
-  text-align: left;
-  transition:
-    border-color 180ms ease,
-    background-color 180ms ease;
 }
 
-.dashboard-card:hover {
-  border-color: var(--color-primary-border);
-  background: var(--color-surface-light);
+.dashboard-cards__marker {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: calc(100svh - var(--menu-altura));
+  pointer-events: none;
 }
 
-.dashboard-card__content {
+.dashboard-cards__stage {
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 0;
+}
+
+/* Por cima dos quadros, que usam camadas até 10. O fundo abre a linha do 2x2. */
+.dashboard-cards__stage .dashboard-cards__arrow {
+  position: absolute;
+  z-index: 11;
+  top: 50%;
+  background: var(--color-surface);
+  transform: translateY(-50%);
+}
+
+.dashboard-cards__arrow--previous {
+  left: 16px;
+}
+
+.dashboard-cards__arrow--next {
+  right: 16px;
+}
+
+/* Os quadros dividem a mesma célula e deslizam para os lados. */
+.dashboard-cards__track {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  padding: 0;
+  cursor: grab;
+  list-style: none;
+  /* O arraste horizontal é do carrossel; a rolagem vertical continua com a página. */
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.dashboard-cards__track:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -4px;
+}
+
+.dashboard-cards__track--dragging {
+  cursor: grabbing;
+}
+
+/* O fundo é opaco para esconder o quadro que dá a volta por trás. */
+.dashboard-cards__slide {
+  display: grid;
+  grid-area: 1 / 1;
   min-width: 0;
+  min-height: 0;
+  background: var(--color-surface);
+  transform: translateX(calc(var(--posicao) * 100%));
+  transition: transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-.dashboard-card span,
-.dashboard-card small {
-  display: block;
-  color: var(--color-text-muted);
+/* Durante o arraste, acompanha o ponteiro sem atraso. */
+.dashboard-cards__track--dragging .dashboard-cards__slide {
+  transition: none;
 }
 
-.dashboard-card span {
-  margin-bottom: var(--spacing-md);
-  font-size: var(--font-size-sm);
+/* O vão de 1px deixa ver o fundo e faz as linhas entre os quatro resumos. */
+.dashboard-cards__slide--grid {
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--color-border);
+}
+
+/* O texto acompanha a largura do próprio resumo (cqi), sozinho ou no 2x2. */
+.dashboard-card {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 3vh, 28px);
+  min-width: 0;
+  padding: clamp(14px, 3vw, 44px);
+  background: var(--color-surface);
+}
+
+/* Sozinho no quadro, o texto fica na altura das setas: reserva o espaço delas. */
+.dashboard-card:only-child {
+  padding-inline: 80px;
+}
+
+.dashboard-card__label {
+  padding: 0.45em 1em;
+  border: 1px solid var(--color-primary-border);
+  border-radius: 999px;
+  background: var(--color-primary-soft);
+  color: var(--color-text-strong);
+  font-size: var(--font-size-md);
   font-weight: var(--font-weight-medium);
+}
+
+.dashboard-card__line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  max-width: 100%;
+}
+
+.dashboard-card__dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: var(--radius-round);
+  background: var(--color-text-muted);
 }
 
 .dashboard-card__value {
   display: block;
-  color: var(--color-text-strong);
-  font-weight: var(--font-weight-bold);
-  line-height: 1.08;
   max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  color: var(--color-text-strong);
+  font-size: clamp(20px, 5.8cqi, 88px);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  text-align: center;
 }
 
-.dashboard-card__value--number {
-  font-size: clamp(28px, 2.7vw, var(--font-size-3xl));
-  white-space: nowrap;
+.dashboard-card__value--amount {
+  flex-shrink: 0;
 }
 
-.dashboard-card__value--text {
-  font-size: clamp(24px, 2.5vw, var(--font-size-3xl));
-  white-space: nowrap;
+.dashboard-cards__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px clamp(14px, 3vw, 44px);
+  border-top: 1px solid var(--color-border);
 }
 
-.dashboard-card .dashboard-card__category {
+.dashboard-cards__dots {
+  display: flex;
+  gap: 2px;
+  margin-left: -7px;
+}
+
+/* A área de clique (24px) é maior que a bolinha (10px). */
+.dashboard-cards__dot {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-round);
+  background: transparent;
+  cursor: pointer;
+}
+
+.dashboard-cards__dot::before {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--color-primary);
+  border-radius: var(--radius-round);
+  content: '';
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.dashboard-cards__dot:hover::before {
+  transform: scale(1.2);
+}
+
+.dashboard-cards__dot[aria-current]::before {
+  background: var(--color-primary);
+}
+
+.dashboard-cards__pause {
   display: inline-flex;
+  align-items: center;
+  gap: 6px;
   min-height: 32px;
-  font-size: var(--font-size-md);
-  line-height: 1;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.dashboard-card small {
-  margin-top: var(--spacing-sm);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
   font-size: var(--font-size-sm);
 }
 
-@media (max-width: 1100px) {
-  .dashboard-cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.dashboard-cards__pause:hover {
+  color: var(--color-primary);
+}
+
+/* Sem largura para os dois lado a lado, o valor fica embaixo da categoria. */
+@container (max-width: 400px) {
+  .dashboard-card__line {
+    flex-direction: column;
+    gap: var(--spacing-xs);
+  }
+
+  .dashboard-card__dot {
+    display: none;
   }
 }
 
 @media (max-width: 640px) {
-  .dashboard-cards {
-    grid-template-columns: 1fr;
+  .dashboard-cards__arrow--previous {
+    left: 8px;
+  }
+
+  .dashboard-cards__arrow--next {
+    right: 8px;
+  }
+
+  .dashboard-card:only-child {
+    padding-inline: 56px;
+  }
+
+  .dashboard-card__label {
+    padding: 0.35em 0.8em;
+    font-size: 13px;
+  }
+}
+
+/* Com menos movimento pedido pelo sistema, a troca acontece sem deslizar. */
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-cards__slide,
+  .dashboard-cards__dot::before {
+    transition: none;
   }
 }

@@ -6,6 +6,7 @@ import type { Category, Expense, ExpenseInput, ExpenseWithCategory } from '../..
 import { isCreditCardCategory, sortCategoriesByName } from '../../../../../utils/categoryUtils'
 import { toInputDate } from '../../../../../utils/dateUtils'
 import {
+  formatCurrency,
   formatCurrencyInput,
   formatCurrencyTyping,
   parseLocalizedCurrencyInput,
@@ -77,7 +78,9 @@ function ExpenseForm({
   const [formData, setFormData] = useState(() =>
     getInitialFormData(editingExpense, initialCategoryId, categories),
   )
+  const valueInputRef = useRef<HTMLInputElement>(null)
   const [feedback, setFeedback] = useState('')
+  const [isError, setIsError] = useState(false)
 
   const availableCategories = useMemo(
     () =>
@@ -114,10 +117,20 @@ function ExpenseForm({
 
     if (!success) {
       setFeedback('Preencha data, categoria e um valor maior que zero.')
+      setIsError(true)
       return
     }
 
-    dialogRef.current?.close()
+    if (isEditing) {
+      dialogRef.current?.close()
+      return
+    }
+
+    // Continua aberto para cadastrar vários seguidos, com a mesma data e categoria.
+    updateField('value', '')
+    setFeedback(`Gasto de ${formatCurrency(expenseData.value)} cadastrado.`)
+    setIsError(false)
+    valueInputRef.current?.focus()
   }
 
   return (
@@ -172,12 +185,16 @@ function ExpenseForm({
             <span>Valor</span>
             <span className="expense-form__value" data-valor={formData.value || '0,00'}>
               <input
+                ref={valueInputRef}
                 required
                 type="text"
                 inputMode="decimal"
                 size={1}
                 value={formData.value}
-                onChange={(event) => updateField('value', formatCurrencyTyping(event.target.value))}
+                onChange={(event) => {
+                  updateField('value', formatCurrencyTyping(event.target.value))
+                  setFeedback('')
+                }}
                 onBlur={() =>
                   updateField('value', formatCurrencyInput(parseLocalizedCurrencyInput(formData.value)))
                 }
@@ -198,7 +215,18 @@ function ExpenseForm({
           </div>
         </div>
 
-        {feedback ? <p className="expense-form__feedback">{feedback}</p> : null}
+        {feedback ? (
+          <p
+            className={
+              isError
+                ? 'expense-form__feedback expense-form__feedback--error'
+                : 'expense-form__feedback'
+            }
+            role="status"
+          >
+            {feedback}
+          </p>
+        ) : null}
       </form>
     </dialog>
   )

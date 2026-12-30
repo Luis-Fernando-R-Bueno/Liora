@@ -145,9 +145,13 @@ html:has(.modal-gasto[open]) {
 
 .expense-form__feedback {
   margin-top: var(--spacing-md);
-  color: var(--color-danger);
+  color: var(--color-text-muted);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
+}
+
+.expense-form__feedback--error {
+  color: var(--color-danger);
 }
 
 .expense-form__actions {

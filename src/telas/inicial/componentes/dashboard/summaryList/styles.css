@@ -1,18 +1,85 @@
-﻿.summary-list {
+/* Meia tela (ou uma inteira, no celular). */
+.summary-list {
+  /* As linhas são as da seção: assim o título e a lista de um resumo ficam na
+     mesma altura dos do outro, mesmo com quantidades diferentes de itens. */
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+  justify-items: center;
   min-width: 0;
-  padding: 18px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
+  padding: 0 clamp(16px, 3vw, 44px);
+}
+
+.summary-list__heading {
+  container-type: inline-size;
+  display: flex;
+  grid-row: 2;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  user-select: none;
+}
+
+.summary-list__pill {
+  padding: 0.45em 1em;
+  border: 1px solid var(--color-primary-border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-background));
+  color: var(--color-text-strong);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+}
+
+/* A mesma medida nas duas palavras: a maior (CATEGORIA) ocupa quase toda a largura. */
+.summary-list__word {
+  display: block;
+  padding-top: 0.2em;
+  color: var(--color-primary);
+  font-family: var(--font-brand);
+  font-size: min(15cqi, 24vh);
+  font-weight: 600;
+  line-height: 1.15;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.summary-list__items,
+.summary-list__empty {
+  grid-row: 3;
+  align-self: start;
+  margin-top: clamp(20px, 5vh, 48px);
 }
 
 .summary-list__items {
   display: grid;
   gap: var(--spacing-md);
-  margin: var(--spacing-lg) 0 0;
+  width: min(100%, 520px);
+  margin-bottom: 0;
   padding: 0;
   list-style: none;
+}
+
+/* Mostra sempre três itens inteiros: a altura é a de três linhas com os dois
+   espaços entre elas, e a rolagem (sem barra) encaixa no começo de um item. */
+.summary-list__items--scroll {
+  --item-altura: 68px;
+
+  grid-auto-rows: var(--item-altura);
+  max-height: calc(3 * var(--item-altura) + 2 * var(--spacing-md));
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+}
+
+.summary-list__items--scroll .summary-list__item {
+  align-content: start;
+  scroll-snap-align: start;
+}
+
+.summary-list__items--scroll:focus-visible {
+  border-radius: var(--radius-md);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 6px;
 }
 
 .summary-list__item {
@@ -40,7 +107,7 @@
   height: 8px;
   overflow: hidden;
   border-radius: 999px;
-  background: var(--color-background);
+  background: var(--color-surface-light);
 }
 
 .summary-list__track span {
@@ -53,4 +120,8 @@
 .summary-list__item small {
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
+}
+
+.summary-list__empty {
+  color: var(--color-text-muted);
 }

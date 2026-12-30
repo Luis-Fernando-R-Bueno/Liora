@@ -1,14 +1,43 @@
 ﻿.pagina-inicial {
   min-height: 100svh;
+  overflow-x: clip;
 }
 
 .pagina-inicial__main {
+  --pagina-topo: 48px;
+
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   width: min(100%, 1100px);
   margin: 0 auto;
-  overflow-x: clip;
-  padding: 48px 24px 80px;
+  padding: var(--pagina-topo) 24px 80px;
+}
+
+/* De ponta a ponta. O carrossel fica preso embaixo do menu enquanto os resumos
+   sobem por cima dele; ao cobrir a tela, os resumos também ficam presos. O fim
+   deste bloco é o que solta os dois. */
+.pagina-inicial__opening {
+  position: relative;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+}
+
+/* Quanto se rola com os resumos travados na tela, antes de a página seguir. */
+.pagina-inicial__opening::after {
+  display: block;
+  height: 60svh;
+  content: '';
+}
+
+/* O carrossel encosta no menu; com um aviso acima dele, respeita o espaço. */
+.pagina-inicial__route-transition:first-child .pagina-inicial__opening {
+  margin-top: calc(-1 * var(--pagina-topo));
+}
+
+.pagina-inicial__opening .dashboard-cards {
+  position: sticky;
+  top: var(--menu-altura);
 }
 
 .pagina-inicial__route-transition {
@@ -51,11 +80,6 @@
   width: 190px;
 }
 
-.action-button.pagina-inicial__month-nav {
-  height: 50px;
-  flex-shrink: 0;
-}
-
 .pagina-inicial__dashboard-toolbar .calendar-field__trigger {
   min-width: 0;
   min-height: 50px;
@@ -64,21 +88,48 @@
   font-weight: var(--font-weight-bold);
 }
 
+/* Uma tela inteira, com fundo opaco para cobrir o carrossel, que para embaixo do
+   menu. Com muitos itens, cresce. */
 .pagina-inicial__summary-grid {
+  position: sticky;
+  top: var(--menu-altura);
   display: grid;
+  grid-template-rows: minmax(clamp(24px, 5vh, 56px), 1fr) auto auto minmax(clamp(24px, 5vh, 56px), 1fr);
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
+  z-index: 1;
+  min-height: calc(100svh - var(--menu-altura));
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-background);
+  box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.35);
 }
 
-@media (max-width: 1020px) {
+.pagina-inicial__summary-grid .summary-list + .summary-list {
+  border-left: 1px solid var(--color-border);
+}
+
+@media (max-width: 760px) {
   .pagina-inicial__summary-grid {
-    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pagina-inicial__summary-grid .summary-list {
+    grid-row: auto;
+    grid-template-rows: minmax(24px, 1fr) auto auto minmax(24px, 1fr);
+    min-height: calc(100svh - var(--menu-altura));
+  }
+
+  .pagina-inicial__summary-grid .summary-list + .summary-list {
+    border-top: 1px solid var(--color-border);
+    border-left: 0;
   }
 }
 
 @media (max-width: 720px) {
   .pagina-inicial__main {
-    padding: 32px 16px 56px;
+    --pagina-topo: 32px;
+
+    padding: var(--pagina-topo) 16px 56px;
   }
 
   .pagina-inicial__dashboard-toolbar {

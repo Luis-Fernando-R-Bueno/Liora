@@ -34,6 +34,8 @@ const DESENHOS = {
     'M8 10v4',
     'M8 12H3',
   ],
+  pausar: ['M7 4v16', 'M17 4v16'],
+  continuar: ['m6 3 14 9-14 9z'],
   fechar: ['M18 6 6 18', 'm6 6 12 12'],
 }
 
