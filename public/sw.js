@@ -1,4 +1,4 @@
-const CACHE_NAME = 'liora-pwa-v28'
+const CACHE_NAME = 'liora-pwa-v29'
 const APP_SHELL_URLS = [
   '/',
   '/index.html',
