@@ -1,4 +1,4 @@
-import MonthHistoryList from '../../componentes/historico/monthHistoryList'
+import MonthHistoryList from './componentes/monthHistoryList'
 import './styles.css'
 
 function Historico({ months, onOpenMonth }) {

@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'liora-pwa-v12'
+﻿const CACHE_NAME = 'liora-pwa-v13'
 const APP_SHELL_URLS = [
   '/',
   '/index.html',
@@ -20,13 +20,24 @@ const CACHEABLE_DESTINATIONS = new Set([
 ])
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches
-      .open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL_URLS))
-      .then(() => self.skipWaiting()),
-  )
+  event.waitUntil(precacheApp().then(() => self.skipWaiting()))
 })
+
+// O JS e o CSS têm nomes gerados a cada build e são baixados antes de o service
+// worker assumir a página. Por isso são localizados no HTML e guardados já na
+// instalação, para o app abrir offline depois do primeiro acesso.
+async function precacheApp() {
+  const cache = await caches.open(CACHE_NAME)
+  await cache.addAll(APP_SHELL_URLS)
+
+  const page = await cache.match('/index.html')
+  const html = await page.text()
+  const assetUrls = [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map(
+    (match) => match[1],
+  )
+
+  await cache.addAll([...new Set(assetUrls)])
+}
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
@@ -64,9 +75,11 @@ self.addEventListener('fetch', (event) => {
 async function handleNavigationRequest(request) {
   try {
     const networkResponse = await fetch(request)
-    const cache = await caches.open(CACHE_NAME)
 
-    cache.put('/index.html', networkResponse.clone())
+    if (networkResponse.ok) {
+      const cache = await caches.open(CACHE_NAME)
+      cache.put('/index.html', networkResponse.clone())
+    }
 
     return networkResponse
   } catch {

@@ -1,5 +1,5 @@
 import { ArrowLeft } from 'lucide-react'
-import CategoryManager from '../../../componentes/categorias/categoryManager'
+import CategoryManager from './componentes/categoryManager'
 import '../styles.css'
 
 function ConfiguracoesCategorias({
