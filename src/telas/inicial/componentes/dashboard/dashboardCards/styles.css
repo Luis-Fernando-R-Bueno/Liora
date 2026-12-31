@@ -1,5 +1,5 @@
 /* Um carrossel da largura de onde está, até o fim da tela. Começa por trás do menu
-   (--sob-menu), para a linha vertical chegar ao alto da tela quando ele fecha. */
+   (--sob-menu), para ocupar a tela toda quando ele fecha. */
 .dashboard-cards {
   /* As camadas dos quadros valem só aqui dentro, sem passar por cima do menu. */
   isolation: isolate;
@@ -67,14 +67,13 @@
   grid-template:
     calc((100% + var(--sob-menu)) / 2) minmax(0, 1fr)
     / repeat(2, minmax(0, 1fr));
-}
-
-/* Bordas, como a linha entre os resumos por categoria e por mês: um vão entre os
-   blocos muda de espessura conforme o zoom da tela. */
-.dashboard-cards__slide--grid .dashboard-card:nth-child(even) {
+  /* Separam este quadro dos vizinhos enquanto o carrossel desliza. */
+  border-right: 1px solid var(--color-border);
   border-left: 1px solid var(--color-border);
 }
 
+/* Só a linha entre as duas fileiras. É borda porque um vão entre os blocos muda de
+   espessura conforme o zoom da tela. */
 .dashboard-cards__slide--grid .dashboard-card:nth-child(n + 3) {
   border-top: 1px solid var(--color-border);
 }

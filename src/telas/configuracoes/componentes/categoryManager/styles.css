@@ -1,4 +1,4 @@
-﻿.category-manager__intro,
+.category-manager__intro,
 .category-manager__list {
   min-width: 0;
   border: 1px solid var(--color-border);
@@ -19,32 +19,26 @@
   margin-top: var(--spacing-lg);
 }
 
-.category-manager__form .button {
-  width: 100%;
+.category-manager__enviar {
+  display: grid;
   min-height: 48px;
+  /* Aproxima o avião do campo: 8px à esquerda do centro. */
+  padding: 0 16px 0 0;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  cursor: pointer;
 }
 
-.category-manager__form .button svg {
-  transition: transform 0.25s ease;
-}
-
-/* O botão cresce no lugar e o avião, desenhado na diagonal, aponta para a direita. */
-.category-manager__form .button:hover {
-  transform: scale(1.1);
-}
-
-.category-manager__form .button:hover svg {
+/* O avião é desenhado na diagonal; girado, aponta para a direita. */
+.category-manager__enviar svg {
   transform: rotate(45deg);
+  transition: transform 0.2s ease;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .category-manager__form .button:hover {
-    transform: none;
-  }
-
-  .category-manager__form .button svg {
-    transition: none;
-  }
+.category-manager__enviar:hover svg {
+  transform: translateX(2px) rotate(45deg);
 }
 
 .category-manager__form input {

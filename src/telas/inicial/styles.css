@@ -133,10 +133,12 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   z-index: 1;
   min-height: var(--bloco-altura);
+  /* Mostra onde o bloco começa enquanto sobe por cima do carrossel. */
+  border-top: 1px solid var(--color-border);
   background: var(--color-background);
 }
 
-.pagina-inicial__summary-grid .summary-list + .summary-list {
+.pagina-inicial__summary-grid .summary-list +.summary-list {
   border-left: 1px solid var(--color-border);
 }
 

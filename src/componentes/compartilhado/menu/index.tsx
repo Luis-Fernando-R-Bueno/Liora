@@ -83,9 +83,7 @@ function Menu() {
           {NAV_ITEMS.map(({ id, label, path, end }, index) => (
             <NavLink
               key={id}
-              className={({ isActive }) =>
-                isActive ? 'menu__item menu__item--active' : 'menu__item'
-              }
+              className="menu__item"
               to={path}
               state={{
                 menuTransition: {

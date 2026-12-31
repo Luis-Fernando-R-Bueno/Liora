@@ -178,7 +178,7 @@ function CategoryManager({
             placeholder="Ex.: Saúde"
           />
           <button
-            className="button button--primary"
+            className="category-manager__enviar"
             type="submit"
             title="Adicionar categoria"
             aria-label="Adicionar categoria"
