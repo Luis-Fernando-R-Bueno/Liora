@@ -55,25 +55,11 @@ html:has(.modal-calendario[open]) {
   height: 46px;
   padding: 0;
   place-items: center;
-  border: 1px solid var(--color-border);
+  border: 0;
   border-radius: 50%;
   background: var(--color-surface);
-  color: var(--color-text);
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.modal-calendario__seta:hover {
-  border-color: var(--color-primary-border);
-  background: var(--color-primary-soft);
   color: var(--color-primary);
-}
-
-.modal-calendario__fechar {
-  border-color: transparent;
+  cursor: pointer;
 }
 
 .modal-calendario__grade {

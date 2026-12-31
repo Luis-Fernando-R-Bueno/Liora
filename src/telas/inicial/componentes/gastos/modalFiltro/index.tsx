@@ -139,7 +139,7 @@ function ModalFiltro({
         </div>
 
         <button
-          className="button button--ghost modal-filtro__limpar"
+          className="action-button action-button--danger modal-filtro__limpar"
           type="button"
           disabled={semFiltro}
           onClick={aoLimpar}

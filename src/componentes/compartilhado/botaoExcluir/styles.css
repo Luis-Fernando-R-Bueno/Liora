@@ -2,9 +2,3 @@
 .action-button.botao-excluir {
   min-width: 100px;
 }
-
-.action-button.botao-excluir--confirmando {
-  border-color: var(--color-danger);
-  background: var(--color-danger);
-  color: var(--color-background);
-}

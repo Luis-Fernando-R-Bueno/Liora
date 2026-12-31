@@ -16,23 +16,25 @@
 }
 
 /* Três blocos de ponta a ponta, um subindo por cima do outro: o carrossel, os
-   resumos e os gastos recentes. Cada um fica preso embaixo do menu enquanto o
-   seguinte o cobre. */
+   resumos e os gastos recentes. Cada um fica preso no alto da tela (o menu fecha
+   ao descer) enquanto o seguinte o cobre. */
 .pagina-inicial__opening {
-  --bloco-altura: calc(100svh - var(--menu-altura));
+  --bloco-altura: 100svh;
   /* Quanto se rola com os resumos travados, antes de o próximo bloco subir. */
   --trava: 60svh;
+  /* Quanto do carrossel fica por trás do menu. */
+  --sob-menu: 0px;
 
   position: relative;
   width: 100vw;
-  /* Vai até o fim da página, para o último bloco parar encaixado no menu. */
+  /* Vai até o fim da página, para o último bloco parar encaixado na tela. */
   margin: 0 calc(50% - 50vw) calc(-1 * var(--pagina-base));
 }
 
 .pagina-inicial__final {
   position: relative;
   z-index: 2;
-  /* Do tamanho exato da tela: a página termina com ele encaixado no menu, sem
+  /* Do tamanho exato da tela: a página termina com ele encaixado, sem
      cortar o filtro de mês. O que não couber rola dentro do cartão. */
   height: var(--bloco-altura);
   margin-top: var(--trava);
@@ -49,17 +51,20 @@
   width: min(100%, 1100px);
   height: 100%;
   margin: 0 auto;
-  padding: clamp(10px, 4svh, 32px) 24px;
+  /* Espaço para o menu, que abre ao subir, não cobrir o filtro de mês. */
+  padding: calc(var(--menu-altura) + 8px) 24px clamp(10px, 4svh, 32px);
 }
 
-/* O carrossel encosta no menu; com um aviso acima dele, respeita o espaço. */
+/* O carrossel começa por trás do menu; com um aviso acima dele, respeita o espaço. */
 .pagina-inicial__route-transition:first-child .pagina-inicial__opening {
-  margin-top: calc(-1 * var(--pagina-topo));
+  --sob-menu: var(--menu-altura);
+
+  margin-top: calc(-1 * (var(--pagina-topo) + var(--menu-altura)));
 }
 
 .pagina-inicial__opening .dashboard-cards {
   position: sticky;
-  top: var(--menu-altura);
+  top: 0;
 }
 
 .pagina-inicial__route-transition {
@@ -110,13 +115,19 @@
   font-weight: var(--font-weight-bold);
 }
 
-/* Uma tela inteira, com fundo opaco para cobrir o carrossel, que para embaixo do
-   menu. Com muitos itens, cresce. */
+/* Sem destaque ao passar o mouse; pelo teclado, o foco continua visível. */
+.pagina-inicial__dashboard-toolbar .calendar-field__trigger:not(:focus-visible) {
+  border-color: var(--color-border);
+  box-shadow: none;
+}
+
+/* Uma tela inteira, com fundo opaco para cobrir o carrossel. Com muitos itens,
+   cresce. */
 .pagina-inicial__summary-grid {
   position: sticky;
-  /* Se couber na tela, para embaixo do menu. Se for mais alto, rola até o fim dele
+  /* Se couber na tela, para no alto dela. Se for mais alto, rola até o fim dele
      aparecer e só então para, para nada ser coberto antes de ser visto. */
-  top: min(var(--menu-altura), 100svh - var(--resumos-altura, 0px));
+  top: min(0px, 100svh - var(--resumos-altura, 0px));
   display: grid;
   grid-template-rows: minmax(clamp(24px, 5vh, 56px), 1fr) auto auto minmax(clamp(24px, 5vh, 56px), 1fr);
   grid-template-columns: repeat(2, minmax(0, 1fr));

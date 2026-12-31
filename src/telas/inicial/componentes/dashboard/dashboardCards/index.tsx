@@ -1,4 +1,3 @@
-import BotaoSeta from '../../../../../componentes/compartilhado/botaoSeta'
 import Icone from '../../../../../componentes/compartilhado/icone'
 import { calcularPosicao, useCarrossel } from '../../../../../hooks/useCarrossel'
 import type { Dashboard } from '../../../../../types/gastos'
@@ -63,53 +62,37 @@ function DashboardCards({ dashboard }: Props) {
       <div className="dashboard-cards__marker" ref={refMarcador} aria-hidden="true" />
 
       <section className="dashboard-cards" aria-label="Resumo financeiro">
-        <div className="dashboard-cards__stage">
-          <BotaoSeta
-            className="dashboard-cards__arrow dashboard-cards__arrow--previous"
-            direcao="voltar"
-            rotulo="Resumo anterior"
-            onClick={() => irPara(ativo - 1)}
-          />
+        {/* tabIndex permite girar pelas setas do teclado. */}
+        <ul
+          className={
+            arrastando
+              ? 'dashboard-cards__track dashboard-cards__track--dragging'
+              : 'dashboard-cards__track'
+          }
+          aria-label="Resumo do mês"
+          tabIndex={0}
+          {...eventosTrilho}
+        >
+          {slides.map((slide, index) => {
+            const position = calcularPosicao(index, ativo, arraste, slides.length)
 
-          {/* tabIndex permite girar pelas setas do teclado. */}
-          <ul
-            className={
-              arrastando
-                ? 'dashboard-cards__track dashboard-cards__track--dragging'
-                : 'dashboard-cards__track'
-            }
-            aria-label="Resumo do mês"
-            tabIndex={0}
-            {...eventosTrilho}
-          >
-            {slides.map((slide, index) => {
-              const position = calcularPosicao(index, ativo, arraste, slides.length)
-
-              return (
-                <li
-                  className={
-                    slide.cards.length > 1
-                      ? 'dashboard-cards__slide dashboard-cards__slide--grid'
-                      : 'dashboard-cards__slide'
-                  }
-                  key={slide.id}
-                  style={{ '--posicao': position, zIndex: Math.round(10 - Math.abs(position)) }}
-                >
-                  {slide.cards.map(({ id, ...card }) => (
-                    <Card key={id} {...card} />
-                  ))}
-                </li>
-              )
-            })}
-          </ul>
-
-          <BotaoSeta
-            className="dashboard-cards__arrow dashboard-cards__arrow--next"
-            direcao="avancar"
-            rotulo="Próximo resumo"
-            onClick={() => irPara(ativo + 1)}
-          />
-        </div>
+            return (
+              <li
+                className={
+                  slide.cards.length > 1
+                    ? 'dashboard-cards__slide dashboard-cards__slide--grid'
+                    : 'dashboard-cards__slide'
+                }
+                key={slide.id}
+                style={{ '--posicao': position, zIndex: Math.round(10 - Math.abs(position)) }}
+              >
+                {slide.cards.map(({ id, ...card }) => (
+                  <Card key={id} {...card} />
+                ))}
+              </li>
+            )
+          })}
+        </ul>
 
         <div className="dashboard-cards__controls">
           <div className="dashboard-cards__dots" role="group" aria-label="Escolher resumo">

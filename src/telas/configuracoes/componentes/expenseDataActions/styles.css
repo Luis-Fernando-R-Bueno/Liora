@@ -22,6 +22,10 @@
   gap: var(--spacing-sm);
 }
 
+.expense-data-actions__buttons .expense-data-actions__importar {
+  color: var(--category-other);
+}
+
 .expense-data-actions__feedback {
   grid-column: 1 / -1;
   color: var(--color-text-muted);
@@ -38,7 +42,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .expense-data-actions__buttons .button {
+  .expense-data-actions__buttons .action-button {
     flex: 1;
   }
 }

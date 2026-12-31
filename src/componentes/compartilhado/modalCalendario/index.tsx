@@ -185,7 +185,7 @@ function ModalCalendario({
             <Icone nome="avancar" />
           </button>
           <button
-            className="modal-calendario__seta modal-calendario__fechar"
+            className="modal-calendario__seta"
             type="button"
             aria-label="Fechar calendário"
             onClick={() => dialogRef.current?.close()}

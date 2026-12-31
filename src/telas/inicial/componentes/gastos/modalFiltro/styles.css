@@ -57,16 +57,8 @@ html:has(.modal-filtro[open]) {
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: var(--color-text);
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
-}
-
-.modal-filtro__seta:hover {
-  background: var(--color-primary-soft);
   color: var(--color-primary);
+  cursor: pointer;
 }
 
 /* As duas barras ocupam a altura que sobra, e só as listas de dentro rolam. */
@@ -117,8 +109,7 @@ html:has(.modal-filtro[open]) {
   padding: 8px;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scrollbar-color: var(--color-border) transparent;
-  scrollbar-width: thin;
+  scrollbar-width: none;
 }
 
 .modal-filtro__item {
@@ -183,6 +174,7 @@ html:has(.modal-filtro[open]) {
   align-self: center;
   min-width: 180px;
   min-height: 42px;
+  font-size: 17px;
 }
 
 .modal-filtro .modal-filtro__limpar:disabled {

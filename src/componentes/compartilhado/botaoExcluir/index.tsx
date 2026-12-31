@@ -39,9 +39,7 @@ function BotaoExcluir({ rotulo = 'Excluir', descricao, onExcluir }: Props) {
   return (
     <button
       ref={botaoRef}
-      className={`action-button action-button--danger botao-excluir${
-        confirmando ? ' botao-excluir--confirmando' : ''
-      }`}
+      className="action-button action-button--danger botao-excluir"
       type="button"
       aria-label={confirmando ? `Confirmar: ${descricao}` : descricao}
       onClick={handleClick}

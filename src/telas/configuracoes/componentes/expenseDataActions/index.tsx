@@ -87,11 +87,11 @@ function ExpenseDataActions({ onExportRecords, onImportRecords }: ExpenseDataAct
       </div>
 
       <div className="expense-data-actions__buttons">
-        <button className="button button--primary" type="button" onClick={handleExport}>
+        <button className="action-button" type="button" onClick={handleExport}>
           Exportar
         </button>
         <button
-          className="button button--ghost"
+          className="action-button expense-data-actions__importar"
           type="button"
           onClick={() => fileInputRef.current?.click()}
         >

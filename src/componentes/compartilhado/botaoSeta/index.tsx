@@ -8,7 +8,7 @@ type Props = {
   onClick: () => void
 }
 
-/** Seta redonda sem borda, com uma fumaça roxa em volta ao passar o mouse. */
+/** Seta redonda sem borda. */
 function BotaoSeta({ direcao, rotulo, className = '', onClick }: Props) {
   return (
     <button

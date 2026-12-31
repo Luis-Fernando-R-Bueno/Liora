@@ -209,7 +209,7 @@ function ExpenseForm({
                 Cancelar
               </button>
             ) : null}
-            <button className="button button--primary" type="submit">
+            <button className="action-button" type="submit">
               {isEditing ? 'Salvar alterações' : 'Cadastrar gasto'}
             </button>
           </div>
